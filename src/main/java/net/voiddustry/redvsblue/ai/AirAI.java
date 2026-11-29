@@ -20,7 +20,7 @@ public class AirAI extends GroundAI {
         }
 
         if(retarget()){
-            target = target(unit.x, unit.y, 999, unit.type.targetAir, unit.type.targetGround);
+            target = target(unit.x, unit.y, 5999, unit.type.targetAir, unit.type.targetGround);
         }
 
         boolean rotate = false, shoot = false;
