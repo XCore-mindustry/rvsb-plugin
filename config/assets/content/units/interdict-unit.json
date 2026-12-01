@@ -545,7 +545,7 @@
       "baseRotation": 0.0,
       "top": true,
       "layerOffset": 0.006,
-      "reload": 540.0,
+      "reload": 960.0,
       "recoil": 2.8,
       "recoilTime": 40.0,
       "cooldownTime": 90.0,

@@ -64,8 +64,11 @@ import net.voiddustry.redvsblue.util.UnitsConfig;
 import net.voiddustry.redvsblue.util.Utils;
 import net.voiddustry.redvsblue.logic.LInstructions;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Locale;
 import java.util.Map.Entry;
 import java.util.Objects;
 import java.lang.Math;
@@ -930,6 +933,64 @@ public class RedVsBluePlugin extends Plugin {
 		}
 	}
 
+    private static String joinArgs(String[] args, int start) {
+        if (args == null || args.length <= start) return "";
+        return String.join(" ", Arrays.copyOfRange(args, start, args.length)).trim();
+    }
+
+    private static void appendNames(StringBuilder sb, ArrayList<Player> list) {
+        for (Player p : list) {
+            if (sb.length() > 0) sb.append(", ");
+            sb.append(p.plainName());
+        }
+    }
+
+    private static Player findPlayer(String rawName) {
+        String query = rawName == null ? "" : rawName.trim();
+        if (query.startsWith("@")) query = query.substring(1);
+
+        String q = Strings.stripColors(query).trim().toLowerCase(Locale.ROOT);
+        if (q.isEmpty()) {
+            Log.info("Player name is empty");
+            return null;
+        }
+
+        ArrayList<Player> exact = new ArrayList<>();
+        ArrayList<Player> prefix = new ArrayList<>();
+        ArrayList<Player> contains = new ArrayList<>();
+
+        for (Player p : Groups.player) {
+            String plain = p.plainName().trim().toLowerCase(Locale.ROOT);
+            if (plain.equals(q) || p.uuid().equalsIgnoreCase(query)) {
+                exact.add(p);
+            } else if (plain.startsWith(q)) {
+                prefix.add(p);
+            } else if (plain.contains(q)) {
+                contains.add(p);
+            }
+        }
+
+        if (exact.size() == 1) return exact.get(0);
+        if (exact.isEmpty() && prefix.size() == 1) return prefix.get(0);
+        if (exact.isEmpty() && prefix.isEmpty() && contains.size() == 1) return contains.get(0);
+
+        if (exact.size() + prefix.size() + contains.size() > 1) {
+            StringBuilder matches = new StringBuilder();
+            appendNames(matches, exact);
+            appendNames(matches, prefix);
+            appendNames(matches, contains);
+            Log.info("Ambiguous player '" + rawName + "'. Matches: " + matches);
+        } else {
+            StringBuilder online = new StringBuilder();
+            for (Player p : Groups.player) {
+                if (online.length() > 0) online.append(", ");
+                online.append(p.plainName());
+            }
+            Log.info("Player not found: " + rawName + (online.length() == 0 ? " (no players online)" : ". Online: " + online));
+        }
+        return null;
+    }
+
     @Override
     public void registerServerCommands(CommandHandler handler) {
         handler.register("smite-dupes", "[on/off]", "Testing: allow the same player/IP to vote in /smite more than once", args -> {
@@ -968,88 +1029,137 @@ public class RedVsBluePlugin extends Plugin {
 //            }
 //        });
 
-        handler.register("setpoints", "[number] [playername...]",  "give people money, or take it(better), admin abuse, breaks capitalism, evil", (args) -> {
-            try {
-                if (args[1].trim().equalsIgnoreCase("all")) {
-                    int amount = Integer.parseInt(args[0]);
-                    for (Player p : Groups.player) {
-                        PlayerData data = players.get(p.uuid());
-                        if (data != null) {
-                            data.setScore(amount);
-                        }
-                    }
-                    Log.info("Gave " + args[0] + " points to ALL players");
-                    return;
-                }
-        
-                Player player = null;
-                for (Player p : Groups.player) {
-                    if (p.name.contains(args[1].trim())) {
-                        player = p;
-                    }
-                }
-                players.get(player.uuid()).setScore(Integer.parseInt(args[0]));
-                Log.info("Gave " + args[0] + " points to player " + player.name);
-            } catch (Exception e) {
-                Log.info("An error occured while executing the command");
-                e.printStackTrace();
+        handler.register("setpoints", "<number> <playername...>",  "give people money, or take it(better), admin abuse, breaks capitalism, evil", (args) -> {
+            if (args.length < 2) {
+                Log.info("Usage: setpoints <number> <player|all>");
+                return;
             }
-        });
-        
-        handler.register("setunit", "<unitname> <playername...>", "sets a player's unit", (args) -> {
+
+            long parsed;
             try {
-                String unitName = args[0].trim();
-                String playerName = args[1].trim().toLowerCase();
-        
-                UnitType type = Vars.content.unit(unitName);
-        
-                if (type == null) {
-                    Log.info("Unit not found: " + unitName);
-                    return;
-                }
-        
-                if (playerName.equals("all")) {
-                    for (Player p : Groups.player) {
-                        Unit old = p.unit();
-                        Unit unit = type.spawn(p.team(), old.x, old.y);
-                        unit.controller(p);
-                        Utils.assignUnit(p, unit);
-                        old.health = -1000;
-                        PlayerData data = players.get(p.uuid());
-                        if (data != null) {
-                            data.setUnit(unit);
-                        }
-                    }
-                    Log.info("Set ALL players' unit to " + type.name + " / id " + type.id);
-                    return;
-                }
-        
-                Player player = null;
-        
+                parsed = Long.parseLong(args[0].trim());
+            } catch (NumberFormatException e) {
+                Log.info("Invalid number: " + args[0]);
+                return;
+            }
+
+            int amount;
+            if (parsed > Integer.MAX_VALUE) {
+                amount = Integer.MAX_VALUE;
+                Log.info("Points clamped to " + amount + " (score is an int)");
+            } else if (parsed < Integer.MIN_VALUE) {
+                amount = Integer.MIN_VALUE;
+                Log.info("Points clamped to " + amount + " (score is an int)");
+            } else {
+                amount = (int) parsed;
+            }
+
+            String query = joinArgs(args, 1);
+            if (query.isEmpty()) {
+                Log.info("Usage: setpoints <number> <player|all>");
+                return;
+            }
+
+            if (query.equalsIgnoreCase("all")) {
+                int changed = 0;
                 for (Player p : Groups.player) {
-                    if (p.name.toLowerCase().contains(playerName)) {
-                        player = p;
+                    PlayerData data = players.get(p.uuid());
+                    if (data != null) {
+                        data.setScore(amount);
+                        changed++;
+                    }
+                }
+                Log.info("Gave " + amount + " points to ALL players (" + changed + ")");
+                return;
+            }
+
+            Player player = findPlayer(query);
+            if (player == null) return;
+
+            PlayerData data = players.get(player.uuid());
+            if (data == null) {
+                Log.info("Player data not found for " + player.plainName());
+                return;
+            }
+
+            data.setScore(amount);
+            Log.info("Gave " + amount + " points to " + player.plainName());
+        });
+
+        handler.register("setunit", "<unitname> <playername...>", "sets a player's unit", (args) -> {
+            if (args.length < 2) {
+                Log.info("Usage: setunit <unitname> <player|all>");
+                return;
+            }
+
+            String unitName = args[0].trim();
+            UnitType type = Vars.content.unit(unitName);
+            if (type == null) {
+                for (UnitType u : Vars.content.units()) {
+                    if (u.name.equalsIgnoreCase(unitName)) {
+                        type = u;
                         break;
                     }
                 }
-        
-                if (player == null) {
-                    Log.info("Player not found: " + args[1]);
-                    return;
-                }
-        
-                Unit old = player.unit();
-                Unit unit = type.spawn(player.team(), old.x, old.y);
-                unit.controller(player);
-                Utils.assignUnit(player, unit);
-                old.health=-1000;
-                players.get(player.uuid()).setUnit(unit);
-        
-                Log.info("Set " + player.name + "'s unit to " + type.name + " / id " + type.id);
-            } catch (Exception e) {
-                Log.info("An error occurred while executing the command");
-                e.printStackTrace();
             }
+
+            if (type == null) {
+                Log.info("Unit not found: " + unitName);
+                return;
+            }
+
+            String query = joinArgs(args, 1);
+            if (query.isEmpty()) {
+                Log.info("Usage: setunit <unitname> <player|all>");
+                return;
+            }
+
+            if (query.equalsIgnoreCase("all")) {
+                int changed = 0;
+                for (Player p : Groups.player) {
+                    Unit old = p.unit();
+                    if (old == null) continue;
+
+                    Unit unit = type.spawn(p.team(), old.x, old.y);
+                    if (unit == null) continue;
+
+                    unit.controller(p);
+                    Utils.assignUnit(p, unit);
+                    old.health = -1000;
+                    PlayerData data = players.get(p.uuid());
+                    if (data != null) {
+                        data.setUnit(unit);
+                    }
+                    changed++;
+                }
+                Log.info("Set ALL players' unit to " + type.name + " / id " + type.id + " (" + changed + ")");
+                return;
+            }
+
+            Player player = findPlayer(query);
+            if (player == null) return;
+
+            Unit old = player.unit();
+            if (old == null) {
+                Log.info(player.plainName() + " has no unit");
+                return;
+            }
+
+            Unit unit = type.spawn(player.team(), old.x, old.y);
+            if (unit == null) {
+                Log.info("Could not spawn " + type.name);
+                return;
+            }
+
+            unit.controller(player);
+            Utils.assignUnit(player, unit);
+            old.health = -1000;
+            PlayerData data = players.get(player.uuid());
+            if (data != null) {
+                data.setUnit(unit);
+            }
+
+            Log.info("Set " + player.plainName() + "'s unit to " + type.name + " / id " + type.id);
         });
 
         handler.register("restart", "now actually works", (args) -> {

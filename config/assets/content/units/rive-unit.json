@@ -86,7 +86,7 @@ weapons: [
     bullet: {
       type: ExplosionBulletType
       splashDamage: 1000
-      splashDamageRadius: 8
+      splashDamageRadius: 40
       killShooter: true
       
       hitEffect: {
