@@ -6,8 +6,8 @@
  "color": "ffd84a",
  "intervalDamage": 17,
  "intervalDamageTime": 15,
- "speedMultiplier": 0.79,
- "reloadMultiplier": 0.68,
+ "speedMultiplier": 0.9,
+ "reloadMultiplier": 0.85,
  "effectChance": 0.05,
  "effect": {
   "type": "MultiEffect",
