@@ -840,8 +840,8 @@ despawnEffect: "none"
         repairSpeed: 1
         fractionRepairSpeed: 0.04
         pulseRadius: 8
-        targetBuildings: true
-        targetUnits: false
+        targetBuildings: false
+        targetUnits: true
         laserColor: "98ffa9"
         healColor: "98ffa9"
         parts: [
