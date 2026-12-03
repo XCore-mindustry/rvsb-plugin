@@ -77,6 +77,18 @@ import static net.voiddustry.redvsblue.util.MapVote.callMapVoting;
 import static net.voiddustry.redvsblue.util.Utils.*;
 
 public class RedVsBluePlugin extends Plugin {
+
+    private static Player bluePlayer(Bullet b, HashMap<Unit, Unit> owners) {
+        if (b == null) return null;
+        for (Entityc src : new Entityc[]{b.owner(), b.shooter}) {
+            if (src instanceof Unit u && u.team == Team.blue) {
+                Unit c = u.isPlayer() ? u : owners.get(u);
+                if (c != null && c.isPlayer()) return c.getPlayer();
+            }
+        }
+        return null;
+    }
+
     public static final int bluePlayerTargeting;
 
     static {
@@ -247,20 +259,16 @@ public class RedVsBluePlugin extends Plugin {
         //}};
         
 
+        HashMap<Unit, Player> trueKiller = new HashMap<>();
+
         Events.on(EventType.UnitDamageEvent.class, event -> {
-            if (event.unit != null && event.unit.health > 0 && event.bullet.owner() instanceof Unit damager) {
-                if ((damager.isPlayer() || (spawnedUnitOwnership.get(damager) != null && spawnedUnitOwnership.get(damager).isPlayer())) && damager.team == Team.blue) {
-                    Player damagerPlayer;
-                    if (damager.isPlayer()) {
-                        damagerPlayer = damager.getPlayer();
-                    } else {
-                        damagerPlayer = spawnedUnitOwnership.get(damager).getPlayer();
-                    }
-                    if (!(damagerPlayer == null)) {
-                        killCredit.put(event.unit, damagerPlayer);
-                    }
-                }
-            }
+            Player p = bluePlayer(event.bullet, spawnedUnitOwnership);
+            if (p != null && event.unit != null && event.unit.health > 0) killCredit.put(event.unit, p);
+        });
+
+        Events.on(EventType.UnitBulletDestroyEvent.class, event -> {
+            Player p = bluePlayer(event.bullet, spawnedUnitOwnership);
+            if (p != null && event.unit != null) trueKiller.put(event.unit, p);
         });
 
         Events.on(EventType.PlayEvent.class, event -> {
@@ -272,28 +280,28 @@ public class RedVsBluePlugin extends Plugin {
         Events.on(EventType.UnitDestroyEvent.class, event -> {
 
             if ((!event.unit.hasEffect(Vars.content.statusEffect("dp-no-register-kills"))) && !(event.unit.type instanceof MissileUnitType) && !(event.unit instanceof TimedKillc)) {
-                Player killerPlayer = killCredit.get(event.unit);
-                killCredit.remove(event.unit);
-                
-                if (killerPlayer == null) {
-                    float minDist = 69420;
+                Player fallback = killCredit.get(event.unit);
+                if (fallback == null) {
+                    float minDist = Float.MAX_VALUE;
                     for (Player p : Groups.player) {
-                        if (((!(p.unit() == null)) && event.unit.dst(p)<minDist) && (!(event.unit.team == p.team()))) {
-                            if (event.unit.dst(p) < ((p.unit().type.range)*1.2+p.unit().type.speed*8))
-                                killerPlayer=p;
-                                minDist = event.unit.dst(p);
+                        float d = event.unit.dst(p);
+                        if (p.unit() != null && p.team() != event.unit.team && d < minDist && d < p.unit().type.range * 1.2f + p.unit().type.speed * 8) {
+                            fallback = p;
+                            minDist = d;
                         }
                     }
                 }
-                
-                if (killerPlayer != null) {
-                    if (killerPlayer.team() == Team.blue) {
-                        PlayerData data = players.get(killerPlayer.uuid());
-                        if (!(data == null)) {
-                            data.rewardUnitKill(killerPlayer, event.unit);
-                        }
-                    }
-                }
+
+                // the killing bullet's UnitBulletDestroyEvent larps after
+                Player f = fallback;
+                Core.app.post(() -> {
+                    Player killer = trueKiller.remove(event.unit);
+                    if (killer == null) killer = f;
+                    PlayerData data = killer == null ? null : players.get(killer.uuid());
+                    if (data != null && killer.team() == Team.blue) data.rewardUnitKill(killer, event.unit);
+                });
+            } else {
+                trueKiller.remove(event.unit);
             }
         });
 
@@ -470,6 +478,7 @@ public class RedVsBluePlugin extends Plugin {
 
             spawnedUnitOwnership.clear();
             killCredit.clear();
+            trueKiller.clear();
 
             hitboxLabels.values().forEach(WorldLabel::hide);
             hitboxLabels.clear();
