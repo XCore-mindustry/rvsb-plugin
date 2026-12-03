@@ -1,6 +1,6 @@
 unit.dp-dominion-unit: {
-    region: "dp-neo-reign"
-    cellRegion: "corvus-cell"
+    region: "dp-dominion-unit"
+    cellRegion: "dp-dominion-unit-cell"
 
     uiIcon: "dp-dominion-unit-ui"
     fullIcon: "dp-dominion-unit-full"
@@ -8,4 +8,5 @@ unit.dp-dominion-unit: {
     previewRegion: "dp-dominion-unit-full"
 
     legRegion: "dp-neo-reign-leg"
+    baseRegion: "dp-dominion-unit"
 }

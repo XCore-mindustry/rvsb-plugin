@@ -3,8 +3,9 @@ name: "Dominion"
 
 credit: xexebe, improved by alphy
 
-health: 21000
-armor: 21
+health: 28000
+armor: 22
+immunities: [ burning, melting ]
 speed: 0.5
 rotateSpeed: 1.45
 hitSize: 34
@@ -35,15 +36,96 @@ outlineColor: "2e191d"
 
 abilities: [
   // no deflection: a reflected killShooter projectile (quell/disrupt missile payload) one-shots the shield owner
+  // shield split into 6 segments of 14 deg (84 deg on a wider, flatter radius): each breaks and recovers on its own
   {
     type: ShieldArcAbility
-    radius: 31
-    angle: 100
-    angleOffset: 0
+    radius: 44
+    angle: 14
+    angleOffset: -35
     x: 0
-    y: 0
-    regen: 3.3333
-    max: 2000
+    y: -13
+    regen: 1
+    max: 1000
+    cooldown: 480
+    width: 1.8
+    whenShooting: false
+    chanceDeflect: -1
+    pushUnits: false
+    drawArc: true
+  }
+  {
+    type: ShieldArcAbility
+    radius: 44
+    angle: 14
+    angleOffset: -21
+    x: 0
+    y: -13
+    regen: 1
+    max: 1000
+    cooldown: 480
+    width: 1.8
+    whenShooting: false
+    chanceDeflect: -1
+    pushUnits: false
+    drawArc: true
+  }
+  {
+    type: ShieldArcAbility
+    radius: 44
+    angle: 14
+    angleOffset: -7
+    x: 0
+    y: -13
+    regen: 1
+    max: 1000
+    cooldown: 480
+    width: 1.8
+    whenShooting: false
+    chanceDeflect: -1
+    pushUnits: false
+    drawArc: true
+  }
+  {
+    type: ShieldArcAbility
+    radius: 44
+    angle: 14
+    angleOffset: 7
+    x: 0
+    y: -13
+    regen: 1
+    max: 1000
+    cooldown: 480
+    width: 1.8
+    whenShooting: false
+    chanceDeflect: -1
+    pushUnits: false
+    drawArc: true
+  }
+  {
+    type: ShieldArcAbility
+    radius: 44
+    angle: 14
+    angleOffset: 21
+    x: 0
+    y: -13
+    regen: 1
+    max: 1000
+    cooldown: 480
+    width: 1.8
+    whenShooting: false
+    chanceDeflect: -1
+    pushUnits: false
+    drawArc: true
+  }
+  {
+    type: ShieldArcAbility
+    radius: 44
+    angle: 14
+    angleOffset: 35
+    x: 0
+    y: -13
+    regen: 1
+    max: 1000
     cooldown: 480
     width: 1.8
     whenShooting: false
@@ -53,349 +135,539 @@ abilities: [
   }
 ]
 
+
 parts: [
   {
-    type: RegionPart
-    name: "dp-neo-reign"
-    x: 0
-    y: -4
-    xScl: 1.0
-    yScl: 1.0
-    outline: false
-    layerOffset: -0.006
-  }
-
+    "type": "RegionPart",
+    "name": "dp-neo-disrupt-weapon-blade",
+    "x": 18,
+    "y": 12,
+    "xScl": 0.5,
+    "yScl": 0.5,
+    "rotation": -22,
+    "mirror": true,
+    "outline": true,
+    "layerOffset": -0.012
+  },
   {
-    type: RegionPart
-    name: "dp-neo-scepter"
-    x: 0
-    y: -9
-    xScl: 0.9
-    yScl: 0.65
-    outline: false
-    layerOffset: -0.005
-  }
-
+    "type": "RegionPart",
+    "name": "dp-neo-reign-half",
+    "x": 16.1,
+    "y": 0,
+    "xScl": 1.15,
+    "yScl": 1.15,
+    "mirror": true,
+    "outline": true,
+    "layerOffset": -0.008
+  },
   {
-    type: RegionPart
-    name: "dp-neo-reign-weapon"
-    x: -11
-    y: -2
-    xScl: -0.45
-    yScl: 0.45
-    rotation: 15
-    outline: false
-    layerOffset: -0.004
-  }
-
+    "type": "ShapePart",
+    "weaponIndex": 3,
+    "circle": true,
+    "radius": 4.4,
+    "radiusTo": 6.4,
+    "color": "c42b4a77",
+    "colorTo": "ff8a45cc",
+    "layerOffset": -0.005,
+    "progress": {
+      "type": "heat",
+      "operations": [
+        {
+          "op": "absin",
+          "scl": 9,
+          "mag": 0.12
+        }
+      ]
+    }
+  },
   {
-    type: RegionPart
-    name: "dp-neo-reign-weapon"
-    x: 11
-    y: -2
-    xScl: 0.45
-    yScl: 0.45
-    rotation: -15
-    outline: false
-    layerOffset: -0.004
-  }
-
+    "type": "ShapePart",
+    "weaponIndex": 3,
+    "circle": true,
+    "radius": 2.8,
+    "radiusTo": 4.6,
+    "color": "e05338",
+    "colorTo": "ffd37f",
+    "layerOffset": -0.0045,
+    "progress": {
+      "type": "heat",
+      "operations": [
+        {
+          "op": "absin",
+          "scl": 7,
+          "mag": 0.1
+        }
+      ]
+    }
+  },
   {
-    type: RegionPart
-    name: "dp-neo-scepter"
-    x: 0
-    y: 6
-    xScl: 0.85
-    yScl: 0.75
-    rotation: 180
-    outline: true
-    layerOffset: -0.002
-  }
-
+    "type": "ShapePart",
+    "weaponIndex": 3,
+    "circle": true,
+    "radius": 1.3,
+    "radiusTo": 3.0,
+    "color": "ff8a45",
+    "colorTo": "ffffff",
+    "layerOffset": -0.004,
+    "progress": {
+      "type": "heat",
+      "operations": [
+        {
+          "op": "absin",
+          "scl": 5,
+          "mag": 0.1
+        }
+      ]
+    }
+  },
   {
-    type: RegionPart
-    name: "dp-neo-scepter-weapon"
-    x: -12
-    y: 7
-    xScl: -0.65
-    yScl: 0.65
-    rotation: 20
-    outline: true
-    layerOffset: -0.001
-  }
-
+    "type": "ShapePart",
+    "weaponIndex": 3,
+    "circle": true,
+    "hollow": true,
+    "radius": 5.0,
+    "radiusTo": 5.4,
+    "stroke": 0.5,
+    "strokeTo": 1.4,
+    "color": "e05338",
+    "colorTo": "ffe7a0",
+    "layerOffset": -0.0042,
+    "progress": {
+      "type": "heat",
+      "operations": [
+        {
+          "op": "absin",
+          "scl": 11,
+          "mag": 0.15
+        }
+      ]
+    }
+  },
   {
-    type: RegionPart
-    name: "dp-neo-scepter-weapon"
-    x: 12
-    y: 7
-    xScl: 0.65
-    yScl: 0.65
-    rotation: -20
-    outline: true
-    layerOffset: -0.001
+    "type": "ShapePart",
+    "weaponIndex": 3,
+    "circle": true,
+    "hollow": true,
+    "radius": 16,
+    "radiusTo": 4,
+    "stroke": 0,
+    "strokeTo": 2.2,
+    "color": "ff6a2a",
+    "colorTo": "fff4d0",
+    "layer": 110,
+    "progress": "charge"
+  },
+  {
+    "type": "FlarePart",
+    "weaponIndex": 3,
+    "sides": 4,
+    "radius": 0,
+    "radiusTo": 22,
+    "stroke": 2.6,
+    "spinSpeed": 3,
+    "color1": "ff6a2a",
+    "color2": "fff4d0",
+    "progress": "charge"
+  },
+  {
+    "type": "FlarePart",
+    "weaponIndex": 3,
+    "sides": 4,
+    "radius": 0,
+    "radiusTo": 30,
+    "stroke": 3.2,
+    "spinSpeed": 1.2,
+    "color1": "ff6a2a",
+    "color2": "ffe7a0",
+    "progress": "warmup"
+  },
+  {
+    "type": "FlarePart",
+    "weaponIndex": 3,
+    "sides": 6,
+    "radius": 0,
+    "radiusTo": 16,
+    "stroke": 2,
+    "rotation": 30,
+    "spinSpeed": -2,
+    "color1": "e05338",
+    "color2": "ffd37f",
+    "progress": "warmup"
+  },
+  {
+    "type": "HaloPart",
+    "weaponIndex": 3,
+    "shapes": 4,
+    "sides": 3,
+    "tri": true,
+    "triLength": 0,
+    "triLengthTo": 2.6,
+    "radius": 0,
+    "radiusTo": 1.4,
+    "haloRadius": 4.5,
+    "haloRadiusTo": 8,
+    "haloRotateSpeed": 2.5,
+    "color": "ff8a45",
+    "layer": 110,
+    "progress": "warmup"
+  },
+  {
+    "type": "EffectSpawnerPart",
+    "weaponIndex": 3,
+    "width": 4,
+    "height": 4,
+    "effectChance": 0.12,
+    "effect": "fireHit",
+    "effectColor": "ff8a45",
+    "useProgress": false
+  },
+  {
+    "type": "EffectSpawnerPart",
+    "weaponIndex": 3,
+    "width": 5,
+    "height": 5,
+    "effectChance": 0.5,
+    "effect": "ballfire",
+    "effectColor": "ff8a45",
+    "useProgress": true,
+    "progress": "warmup"
+  },
+  {
+    "type": "EffectSpawnerPart",
+    "weaponIndex": 3,
+    "width": 4,
+    "height": 4,
+    "effectChance": 0.25,
+    "effect": "fireSmoke",
+    "effectColor": "5a3a32",
+    "useProgress": true,
+    "progress": "heat"
   }
 ]
 
+
 weapons: [
+  // long-range fire cannon: burning shell, firestorm on impact, scatters molten slag
   {
     name: "dominion-cannon"
     mirror: false
     x: 20.64
     y: 1
-    shootY: 13
+    shootY: 17
     top: true
     rotate: true
-    rotateSpeed: 2.2
+    rotateSpeed: 2.0
     rotationLimit: 45
-    shootCone: 360
-    reload: 72
-    recoil: 6
-    recoilTime: 28
-    shake: 3.5
+    shootCone: 12
+    reload: 40
+    recoil: 0
+    shake: 2.5
     shadow: 18
-    ejectEffect: casing4
-    shootSound: shootReign
-
-    shoot: {
-      shots: 3
-      shotDelay: 5
-    }
+    ejectEffect: none
+    shootSound: shootForeshadow
+    cooldownTime: 70
+    shootWarmupSpeed: 0.06
+    minWarmup: 0
 
     parts: [
       {
         type: RegionPart
-        name: "dp-neo-reign-weapon"
-        xScl: 1.10
-        yScl: 1.06
-        x: 0
-        y: -1
+        name: "dp-neo-dominion-cannon"
+        xScl: 0.8
+        yScl: 0.8
         outline: true
         layerOffset: 0.0002
-      }
-
-      {
-        type: RegionPart
-        name: "dp-neo-scepter-weapon"
-        xScl: 0.76
-        yScl: 0.76
-        x: 0
-        y: 8
-        outline: true
-        layerOffset: 0.0004
+        moveY: -3
+        progress: recoil
       }
     ]
 
     bullet: {
-      type: BasicBulletType
-      speed: 13
-      damage: 150
-      lifetime: 27
-      width: 13
-      height: 29
-      shrinkX: 0.4
-      shrinkY: 0
-      pierce: true
-      pierceCap: 3
-      pierceBuilding: true
-      pierceDamageFactor: 0.22
-      armorMultiplier: 1.25
-      backColor: "ff9a55ff"
-      frontColor: "ffffffff"
-      trailColor: "ffc276ff"
+      type: LaserBoltBulletType
+      sprite: bullet
+      speed: 28
+      lifetime: 14
+      damage: 260
+      width: 2.6
+      height: 42
+      pierceArmor: true
+      hitSize: 6
+      splashDamage: 45
+      splashDamageRadius: 22
+      status: melting
+      statusDuration: 180
+      makeFire: true
+      incendChance: 0.6
+      incendSpread: 12
+      incendAmount: 3
+      despawnHit: true
+      backColor: "e05338"
+      frontColor: "fff4d0"
+      mixColorFrom: "ffffffaa"
+      mixColorTo: "ff8a4500"
+      hitColor: "ff8a45"
+      lightColor: "ff6a2a"
+      lightRadius: 26
+      lightOpacity: 1
+      trailColor: "c42b4a"
       trailLength: 14
-      trailWidth: 2.7
-
+      trailWidth: 1.1
+      trailRotation: true
+      trailInterval: 1
+      // molten sparks peeling off the tail
       trailEffect: {
         type: ParticleEffect
-        particles: 3
-        length: 15
-        lifetime: 12
+        particles: 2
+        lifetime: 16
+        length: 12
+        cone: 28
+        baseRotation: 180
         line: true
-        lenFrom: 10
+        lenFrom: 5
         lenTo: 0
-        strokeFrom: 2.5
+        strokeFrom: 1
         strokeTo: 0
-        colorFrom: "ffffffff"
-        colorTo: "ff9a55ff"
+        colorFrom: "fff4d0ff"
+        colorTo: "e05338ff"
       }
 
-      trailInterval: 2
-      trailRotation: true
-      lightningColor: "ffe08f"
-      lightning: 4
-      lightningLength: 10
-      lightningLengthRand: 5
-      lightningDamage: 15
-      lightningCone: 45
-      fragBullets: 5
-      fragRandomSpread: 32
-      fragVelocityMin: 0.7
-      fragVelocityMax: 1.0
-      fragLifeMin: 0.5
-      fragLifeMax: 0.9
-
+      // shrapnel cone forward from the impact point
+      fragBullets: 9
+      fragRandomSpread: 6
+      fragSpread: 7
       fragBullet: {
-        type: BasicBulletType
-        speed: 10
-        damage: 8
-        lifetime: 14
-        width: 4
-        height: 13
-        shrinkX: 0.35
-        shrinkY: 0
-        pierce: true
-        pierceCap: 1
-        pierceBuilding: false
-        backColor: "ffb06aff"
-        frontColor: "fff2c0ff"
-        trailEffect: hitBulletColor
-        trailInterval: 2
-        hitEffect: flakExplosion
-        despawnEffect: none
+        type: ShrapnelBulletType
+        length: 50
+        width: 5
+        damage: 30
+        serrations: 4
+        serrationLenScl: 5
+        serrationWidth: 3
+        serrationSpacing: 6
+        fromColor: "fff4d0"
+        toColor: "c42b4a"
+        hitColor: "ff8a45"
+        status: melting
+        statusDuration: 90
+        incendChance: 0.25
+        incendSpread: 6
+        incendAmount: 1
+        smokeEffect: none
+        shootEffect: none
       }
 
-      hitEffect: blastExplosion
-      despawnEffect: hitBulletColor
-      shootEffect: shootBig
-      smokeEffect: shootSmokeTitan
-      hitSound: shootReign
-      despawnSound: shockBullet
-      hitShake: 4
-      despawnShake: 3
-      status: shocked
-      statusDuration: 75
+      // muzzle: shock ring, a narrow jet of sparks and a puff of smoke
+      shootEffect: {
+        type: MultiEffect
+        effects: [
+          {
+            type: WaveEffect
+            lifetime: 14
+            sizeFrom: 1
+            sizeTo: 13
+            strokeFrom: 3
+            strokeTo: 0
+            colorFrom: "fff4d0ff"
+            colorTo: "e05338ff"
+          }
+          {
+            type: ParticleEffect
+            particles: 16
+            lifetime: 20
+            length: 44
+            cone: 8
+            line: true
+            lenFrom: 10
+            lenTo: 0
+            strokeFrom: 1.4
+            strokeTo: 0
+            colorFrom: "fff4d0ff"
+            colorTo: "ff6a2aff"
+          }
+          {
+            type: ParticleEffect
+            particles: 8
+            lifetime: 50
+            length: 18
+            cone: 35
+            interp: pow3Out
+            sizeFrom: 3.5
+            sizeTo: 0
+            colorFrom: "5a3a32cc"
+            colorTo: "2e191d00"
+          }
+        ]
+      }
+      smokeEffect: none
+      // impact: white flash, shock ring, a fan of sparks forward
+      hitEffect: {
+        type: MultiEffect
+        effects: [
+          {
+            type: ParticleEffect
+            particles: 1
+            lifetime: 12
+            length: 0
+            sizeFrom: 9
+            sizeTo: 0
+            colorFrom: "ffffffff"
+            colorTo: "ff8a4500"
+          }
+          {
+            type: WaveEffect
+            lifetime: 18
+            sizeFrom: 3
+            sizeTo: 26
+            strokeFrom: 4
+            strokeTo: 0
+            colorFrom: "fff4d0ff"
+            colorTo: "c42b4aff"
+          }
+          {
+            type: ParticleEffect
+            particles: 18
+            lifetime: 22
+            length: 52
+            cone: 30
+            line: true
+            lenFrom: 9
+            lenTo: 0
+            strokeFrom: 1.6
+            strokeTo: 0
+            interp: pow2Out
+            colorFrom: "fff4d0ff"
+            colorTo: "e05338ff"
+          }
+          railHit
+        ]
+      }
+      despawnEffect: none
+      hitSound: explosionArtilleryShock
+      hitShake: 1.5
     }
   }
 
+  // inferno thrower: regent's flamethrower, grown up: longer, wider, hotter, melts and ignites
   {
-    name: "dominion-slagthrower"
+    name: "dominion-flamethrower"
     mirror: false
     x: -23.64
     y: 0
-    shootY: 12
+    shootY: 15
     top: true
     rotate: true
-    rotateSpeed: 2.2
+    rotateSpeed: 2.4
     rotationLimit: 45
-    reload: 12
-    recoil: 1.5
-    recoilTime: 8
-    shootCone: 360
+    reload: 5
+    recoil: 0
+    shootCone: 20
     shootSound: loopMalign
-    inaccuracy: 9
-    velocityRnd: 0.35
+    inaccuracy: 8
+    velocityRnd: 0.4
+    shootWarmupSpeed: 0.08
 
     shoot: {
-      shots: 4
-      shotDelay: 0
+      type: ShootSpread
+      shots: 6
+      spread: 3
     }
 
     parts: [
       {
         type: RegionPart
-        name: "dp-neo-reign-weapon"
-        xScl: 1.20
-        yScl: 0.96
-        x: 2
-        y: -2
-        outline: true
-        layerOffset: 0
-      }
-
-      {
-        type: RegionPart
-        name: "dp-neo-artillery"
-        xScl: 0.88
-        yScl: 0.82
-        x: 1
-        y: 3
+        name: "dp-neo-dominion-flamer"
         outline: true
         layerOffset: 0.0002
-      }
-
-      {
-        type: RegionPart
-        name: "dp-neo-flamethrower"
-        xScl: 1.30
-        yScl: 1.50
-        x: 2
-        y: 8
-        outline: true
-        layerOffset: 0.0004
+        moveY: -1.2
+        progress: recoil
       }
     ]
 
     bullet: {
       type: BasicBulletType
       sprite: circle-bullet
-      speed: 5.0
-      lifetime: 68
-      drag: 0.012
-      damage: 45
-      width: 7
-      height: 7
-      shrinkX: 1
-      shrinkY: 1
-      splashDamage: 4
-      splashDamageRadius: 16
+      speed: 6.5
+      drag: 0.014
+      lifetime: 60
+      damage: 14
+      // small blobs: armour would eat almost all of it, so fire ignores armour
+      pierceArmor: true
+      buildingDamageMultiplier: 2
+      width: 3.5
+      height: 3.5
+      shrinkX: -1.2
+      shrinkY: -1.2
+      hittable: false
+      reflectable: false
+      keepVelocity: false
       collidesTeam: false
-      status: burning
-      statusDuration: 210
-      incendChance: 0.9
-      incendSpread: 22
-      incendAmount: 6
+      splashDamage: 4
+      splashDamageRadius: 12
+      // every blob leaves molten slag around where it lands
       puddleLiquid: slag
       puddles: 1
-      puddleAmount: 8
-      puddleRange: 0
+      puddleRange: 10
+      puddleAmount: 20
       despawnHit: true
-
+      status: melting
+      statusDuration: 150
+      makeFire: true
+      incendChance: 0.08
+      incendSpread: 16
+      incendAmount: 2
+      backColor: "ff5a24"
+      frontColor: "ffe7a0"
+      hitColor: "ff8a45"
+      lightColor: "ff9a50"
+      lightRadius: 16
+      lightOpacity: 0.8
       trailEffect: {
         type: ParticleEffect
         particles: 2
         length: 9
-        lifetime: 9
-        line: true
-        lenFrom: 6
-        lenTo: 0
-        strokeFrom: 2.2
-        strokeTo: 0
-        colorFrom: "fffff0ff"
-        colorTo: "ff8a45ff"
+        lifetime: 20
+        sizeFrom: 1.4
+        sizeTo: 0
+        colorFrom: "ffb070ff"
+        colorTo: "5a3a3200"
+        cone: 360
       }
-
       trailInterval: 2
-      backColor: "ff6a32"
-      frontColor: "fffff0"
-      lightColor: "fff4c4"
-      lightOpacity: 0.85
-      lightRadius: 9
-      shootEffect: shootSmallFlame
+      shootEffect: shootPyraFlame
       hitEffect: hitFlameSmall
-      despawnEffect: hitFlameSmall
+      despawnEffect: {
+        type: ParticleEffect
+        particles: 3
+        length: 8
+        lifetime: 40
+        sizeFrom: 2
+        sizeTo: 0
+        colorFrom: "5a3a3299"
+        colorTo: "2e191d00"
+        cone: 360
+      }
       smokeEffect: none
     }
   }
 
+  // incendiary missiles: stick to the target, then burst into fire and molten slag
   {
     name: "dominion-missile-rack"
     mirror: false
     x: 11
     y: -9
-    shootY: 10
+    shootY: 6
     top: true
     layerOffset: 0.02
     rotate: true
     rotateSpeed: 1.7
     shootCone: 360
     reload: 240
-    recoil: 2.5
-    recoilTime: 18
+    recoil: 0
     shake: 2
     autoTarget: true
     controllable: false
-    shootSound: shootReign
+    shootSound: shootMissilePlasma
 
     shoot: {
       shots: 4
@@ -405,35 +677,13 @@ weapons: [
     parts: [
       {
         type: RegionPart
-        name: "dp-neo-reign-weapon"
-        xScl: 0.48
-        yScl: 0.54
-        x: 0
-        y: -1
+        name: "dp-neo-zenith-missiles"
+        xScl: 1.15
+        yScl: 1.15
         outline: true
         layerOffset: 0.0201
-      }
-
-      {
-        type: RegionPart
-        name: "dp-neo-artillery"
-        xScl: 0.54
-        yScl: 0.48
-        x: 0
-        y: 5
-        outline: true
-        layerOffset: 0.0203
-      }
-
-      {
-        type: RegionPart
-        name: "dp-neo-scepter-weapon"
-        xScl: 0.38
-        yScl: 0.38
-        x: 0
-        y: 10
-        outline: true
-        layerOffset: 0.0205
+        moveY: -1.5
+        progress: recoil
       }
     ]
 
@@ -549,6 +799,95 @@ weapons: [
       lightningLengthRand: 5
       lightningDamage: 15
       lightningCone: 360
+    }
+  }
+
+  // core lance: a thin fire beam out of the core, auto-aimed; the core's glow follows this weapon
+  {
+    name: "dominion-core-lance"
+    mirror: false
+    x: 0
+    y: 0
+    shootY: 5
+    top: true
+    rotate: false
+    shootCone: 12
+    autoTarget: true
+    controllable: false
+    continuous: true
+    parentizeEffects: true
+    reload: 540
+    cooldownTime: 420
+    shootWarmupSpeed: 0.05
+    recoil: 0
+    shake: 2
+    chargeSound: chargeVela
+    shootSound: beamPlasma
+    initialShootSound: shootBeamPlasma
+    shoot: {
+      firstShotDelay: 45
+    }
+    bullet: {
+      type: ContinuousLaserBulletType
+      damage: 110
+      pierceArmor: true
+      // pierces everything: no unit/block cap, not stopped by laser-absorbing walls (plastanium)
+      pierceCap: -1
+      laserAbsorb: false
+      buildingDamageMultiplier: 0.4
+      length: 260
+      width: 3.6
+      oscScl: 0.6
+      oscMag: 0.7
+      frontLength: 18
+      backLength: 4
+      lightStroke: 18
+      strokeFrom: 1.6
+      strokeTo: 0.4
+      pointyScaling: 0.85
+      lifetime: 150
+      drawSize: 600
+      shake: 0.6
+      colors: [ "c42b4a55", "e05338aa", "ff8a45", "fff4d0" ]
+      lightColor: "ff6a2a"
+      hitColor: "ff8a45"
+      status: melting
+      statusDuration: 120
+      incendChance: 0.12
+      incendSpread: 6
+      incendAmount: 1
+      hitEffect: hitFlameSmall
+      despawnEffect: none
+      smokeEffect: none
+      shootEffect: none
+      chargeEffect: {
+        type: MultiEffect
+        effects: [
+          {
+            type: WaveEffect
+            lifetime: 45
+            sizeFrom: 18
+            sizeTo: 2
+            strokeFrom: 0.5
+            strokeTo: 2.5
+            colorFrom: "ff6a2aff"
+            colorTo: "fff4d0ff"
+          }
+          {
+            type: ParticleEffect
+            particles: 14
+            lifetime: 45
+            length: -16
+            baseLength: 18
+            randLength: false
+            cone: 360
+            sizeFrom: 0
+            sizeTo: 1.8
+            colorFrom: "e05338ff"
+            colorTo: "fff4d0ff"
+          }
+        ]
+      }
     }
   }
 ]
