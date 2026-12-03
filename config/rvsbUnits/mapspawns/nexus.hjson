@@ -1,4 +1,7 @@
-globalMultiplier: 0.8
+globalMultiplier: 0.75
+
+//карта говно лучше просто зоны убрать изза них баланс ниже 0
+
 // --- map-specific spawners temporarily disabled for tests ---
 // spawners: [
 //   {
