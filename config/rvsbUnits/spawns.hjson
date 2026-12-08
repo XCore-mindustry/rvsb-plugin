@@ -18,6 +18,8 @@ global: {
       decay: 0.8
       hp: max
       weighted: true
+      flex: true
+      flexSeconds: 120
       playerScaling: 0.3
       minUnitHp: 600
       maxUnitHp: 60000
@@ -165,6 +167,8 @@ global: {
       decay: 0.8
       hp: max
       weighted: true
+      flex: true
+      flexSeconds: 120
       playerScaling: 0.3
       minUnitHp: 600
       maxUnitHp: 60000
