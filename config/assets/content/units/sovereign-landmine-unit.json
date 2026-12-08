@@ -20,7 +20,7 @@
       "shootOnDeathEffect": "massiveExplosion",
       "bullet": {
         "type": "ExplosionBulletType",
-        "splashDamage": 1110,
+        "splashDamage": 3400,
         "splashDamageRadius": 60,
         "shootEffect": {
           "type": "MultiEffect",
@@ -45,7 +45,7 @@
           ]
         },
         "status": "disarmed",
-        "statusDuration": 1380,
+        "statusDuration": 60,
         "hitColor": "ff783fff",
         "fragBullet": {
           "type": "BasicBulletType",
@@ -60,7 +60,7 @@
           "scaledSplashDamage": true,
           "hitColor": "ff6c28ff",
           "lifetime": 7,
-          "statusDuration": 1280,
+          "statusDuration": 120,
           "hitEffect": "teleportOut"
         },
         "fragSpread": 360,
