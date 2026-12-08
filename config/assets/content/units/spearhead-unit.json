@@ -4,7 +4,7 @@
   drag: 0.09
   speed: 2.15
   strafePenalty: 0.3
-  health: 3200
+  health: 4200
   hitSize: 27
   armor: 6
   buildSpeed: 0.01
@@ -39,7 +39,7 @@
         toColor: bf92f9ff
         hitLarge: true
         serrations: 3
-        damage: 38
+        damage: 32
         length: 120
         hitSound: shootArc
         hitSoundVolume: 0.5

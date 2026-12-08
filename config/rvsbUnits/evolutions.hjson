@@ -25,7 +25,7 @@
   "minke": { "tier": 4, "stage": 3, "cost": 90, "evolves": ["avert"] }
   "oxynoe": { "tier": 4, "stage": 3, "cost": 35, "evolves": ["mega"] }
   "dp-serverminate-unit": { "tier": 4, "stage": 3, "cost": 75, "evolves": ["dp-spearhead-unit"] }
-  "dp-spearhead-unit": { "tier": 5, "stage": 6, "cost": 140, "evolves": ["dp-eliminate-unit"] }
+  "dp-spearhead-unit": { "tier": 5, "stage": 6, "cost": 180, "evolves": ["dp-eliminate-unit"] }
 
   "locus": { "tier": 5, "stage": 4, "cost": 55, "evolves": ["precept"] }
   "corvus": { "tier": 5, "stage": 7, "cost": 300, "evolves": ["aegires", "dp-orion-unit"] }
