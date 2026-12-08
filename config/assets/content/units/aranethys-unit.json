@@ -529,7 +529,6 @@ layerOffset: 0.0003
 bullet: {
 type: artilleryBulletType
 collidesAir: true
-// 45 tiles: speed 4 x lifetime 90 = 360 world units
 speed: 4
 lifetime: 90
 width: 34
@@ -601,8 +600,6 @@ killShooter: false
 splashDamage: 42
 splashDamageRadius: 110
 buildingDamageMultiplier: 0.5
-status: electrified
-statusDuration: 480
 hitSound: shockBullet
 despawnHit: true
 fragBullets: 12
@@ -627,8 +624,6 @@ trailColor: "bf92f9"
 hitEffect: sapExplosion
 despawnEffect: sapExplosion
 hitSound: shockBullet
-status: electrified
-statusDuration: 240
 }
 }
 }
