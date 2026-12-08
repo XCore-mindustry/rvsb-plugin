@@ -30,9 +30,9 @@
         "type": "ArtilleryBulletType",
         "lifetime": 106.5,
         "speed": 2.0,
-        "damage": 18,
+        "damage": 32,
         "hitEffect": "hitFuse",
-        "splashDamage": 63,
+        "splashDamage": 103,
         "knockback": 0.8,
         "collidesTiles": "true",
         "collides": "true",
@@ -86,7 +86,7 @@
         "despawnHit": "true",
         "lifetime": 80.0,
         "speed": 1.5,
-        "damage": 10
+        "damage": 18
       },
       "ejectEffect": "casing2",
       "flipSprite": "true",
