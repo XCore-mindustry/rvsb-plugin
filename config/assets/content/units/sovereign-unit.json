@@ -8,7 +8,7 @@
   "hitSize": 48,
   "treadPullOffset": 1,
   "speed": 0.62,
-  "health": 44000,
+  "health": 41000,
   "armor": 37,
   "crushDamage": 6,
   "rotateSpeed": 0.9,
@@ -526,7 +526,7 @@
     {
       "type": "ShieldArcAbility",
       "max": 800,
-      "regen": 50,
+      "regen": 25,
       "radius": 150,
       "angle": 23,
       "width": 2.5,
@@ -539,7 +539,7 @@
     {
       "type": "ShieldArcAbility",
       "radius": 150,
-      "regen": 25,
+      "regen": 12,
       "max": 500,
       "cooldown": 400,
       "angle": 10.1,
@@ -553,7 +553,7 @@
     {
       "type": "ShieldArcAbility",
       "radius": 150,
-      "regen": 25,
+      "regen": 12,
       "max": 500,
       "cooldown": 400,
       "angle": 10.1,
