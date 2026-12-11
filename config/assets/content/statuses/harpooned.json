@@ -5,8 +5,6 @@
   "outline": false,
   "permanent": false,
   "speedMultiplier": 0.42,
-  "reloadMultiplier": 0.65,
-  "damageMultiplier": 0.82,
   "dragMultiplier": 1.0,
   "intervalDamage": 55,
   "intervalDamageTime": 25,
