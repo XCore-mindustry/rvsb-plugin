@@ -527,7 +527,7 @@ weapons: [
 
     bullet: {
       type: "BasicBulletType"
-      damage: 1700
+      damage: 2120
       speed: 40
       lifetime: 15
       width: 8

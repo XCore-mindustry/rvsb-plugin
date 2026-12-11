@@ -155,7 +155,7 @@ weapons: [
                 minVolume: 0.35, maxVolume: 0.4, effect: "none"
             }
             // twice the damage per shot of the old cannons at half the fire rate per barrel (same DPS)
-            damage: 160, splashDamage: 800, splashDamageRadius: 34, lightning: 3
+            damage: 220, splashDamage: 1200, splashDamageRadius: 34, lightning: 3
             lightningDamage: 80, lightningLength: 14, lightningColor: "fffd7a", speed: 10
             lifetime: 17.5, width: 24, height: 58, shrinkY: 0, frontColor: "fff4d6"
             backColor: "ffa664", hitColor: "ffa664", trailLength: 10, trailWidth: 4.5
@@ -245,7 +245,7 @@ weapons: [
             despawnSound: "shockBullet", fragBullets: 1, fragRandomSpread: 1, fragLifeMin: 5
             fragLifeMax: 6
             fragBullet: {
-                type: "BasicBulletType", damage: 270, width: 20, height: 40, lifetime: 4, speed: 14
+                type: "BasicBulletType", damage: 400, width: 20, height: 40, lifetime: 4, speed: 14
                 pierce: true, pierceBuilding: true, pierceCap: 99999, lightning: 1
                 lightningDamage: 50, lightningLength: 14, lightningColor: "fffd7a"
                 frontColor: "ffffff", backColor: "ffa664", hitColor: "ffa664", trailLength: 5

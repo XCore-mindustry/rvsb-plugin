@@ -7,12 +7,12 @@
   "lowAltitude": false,
   "flying": true,
   "drag": 0.07,
-  "rotateSpeed": 0.9,
-  "accel": 0.15,
-  "health": 17000,
+  "rotateSpeed": 1,
+  "accel": 0.16,
+  "health": 18000,
   "armor": 12,
   "hitSize": 48,
-  "payloadCapacity": 2304,
+  "payloadCapacity": 3136,
   "engineSize": 7,
   "engineOffset": 28.25,
   "clipSize": 486,
@@ -64,7 +64,7 @@
   ],
   "weapons": [
     {
-      "name": "disrupt-weapon",
+      "name": "eradicate-weapon-1",
       "shootSound": "shootMissileLarge",
       "shootSoundVolume": 0.4,
       "x": 30,
@@ -109,41 +109,123 @@
           "mirror": true
         }
       ],
-      "bullet": {
-        "type": "BulletType",
-        "recoil": 0,
-        "shootEffect": "sparkShoot",
-        "smokeEffect": "shootSmokeTitan",
-        "hitColor": "a393fe",
-        "speed": 0,
-        "keepVelocity": false,
-        "collidesAir": false,
-        "spawnUnit": "dp-eradicate-missile-unit"
-      },
       "baseRotation": 320,
-      "reload": 11.5,
+      "reload": 10.5,
       "autoTarget": true,
-      "ignoreRotation": true
+      "ignoreRotation": true,
+      "bullet": {
+        "type": "MissileBulletType",
+        "lifetime": 65.5,
+        "speed": 8,
+        "drawSize": 75,
+        "layer": 90,
+        "hitEffect": "blastExplosion",
+        "shootEffect": "shootBig",
+        "smokeEffect": "shootSmokeTitan",
+        "despawnSound": "explosion",
+        "splashDamage": 130,
+        "scaledSplashDamage": true,
+        "keepVelocity": false,
+        "reflectable": false,
+        "range": 375,
+        "despawnHit": true,
+        "hitColor": "#a393feff",
+        "trailColor": "#6d56beff",
+        "trailLength": 0,
+        "trailWidth": 0,
+        "splashDamageRadius": 33,
+        "followAimSpeed": 6.2,
+        "lightningType": "damageLightning",
+        "lightRadius": 20,
+        "backColor": "#ffffffff",
+        "frontColor": "#ffffffff",
+        "width": 12,
+        "height": 20,
+        "sprite": "dp-eradicate-missile-outline",
+        "bulletInterval": 1,
+        "intervalRandomSpread": 0,
+        "intervalBullet": {
+          "type": "BulletType",
+          "speed": 0,
+          "lifetime": 12,
+          "damage": 0,
+          "keepVelocity": false,
+          "collides": false,
+          "collidesAir": false,
+          "collidesGround": false,
+          "collidesTiles": false,
+          "hittable": false,
+          "absorbable": false,
+          "reflectable": false,
+          "despawnEffect": "none",
+          "hitEffect": "none",
+          "shootEffect": "none",
+          "smokeEffect": "none",
+          "parts": [
+            {
+              "type": "RegionPart",
+              "outline": false,
+              "name": "circle-shadow",
+              "layer": 89.8,
+              "blending": "additive",
+              "xScl": 0.25,
+              "yScl": 0.7,
+              "y": -4,
+              "color": "A393FE3F",
+              "colorTo": "A393FE00",
+              "progress": "life",
+              "moves": [
+                {
+                  "gx": -0.125,
+                  "gy": -0.25,
+                  "progress": "life"
+                }
+              ]
+            },
+            {
+              "type": "RegionPart",
+              "outline": false,
+              "name": "circle-shadow",
+              "layer": 89.8,
+              "blending": "additive",
+              "xScl": 0.25,
+              "yScl": 0.7,
+              "color": "FFD37F00",
+              "colorTo": "FFD37F7F",
+              "progress": {
+                "type": "life",
+                "op": "compress",
+                "start": 0,
+                "end": 0.1
+              },
+              "moves": [
+                {
+                  "gx": -0.25,
+                  "gy": -0.5,
+                  "progress": {
+                    "type": "life",
+                    "op": "compress",
+                    "start": 0,
+                    "end": 0.35
+                  }
+                }
+              ]
+            }
+          ],
+          "layer": 89.9,
+          "targetBlocks": false,
+          "targetMissiles": false
+        },
+        "trailChance": 0,
+        "absorbable": false,
+        "hittable": false
+      }
     },
     {
       "type": "Weapon",
-      "name": "dp-disrupt-weapon",
-      "bullet": {
-        "type": "BulletType",
-        "recoil": 0,
-        "speed": 0,
-        "shootEffect": "sparkShoot",
-        "smokeEffect": "shootSmokeTitan",
-        "keepVelocity": false,
-        "range": 612,
-        "hitColor": "#a393feff",
-        "collidesAir": false,
-        "spawnUnit": "dp-disrupt-missile-unit",
-        "lightningType": "damageLightningGround"
-      },
       "rotate": true,
       "rotateSpeed": 0.5,
-      "reload": 11.5,
+      "reload": 10.5,
       "inaccuracy": 40,
       "recoil": 1,
       "recoilTime": 20,
@@ -176,45 +258,252 @@
           "heatColor": "#9c50ffff"
         }
       ],
-      "baseRotation": 320
+      "baseRotation": 320,
+      "bullet": {
+        "type": "MissileBulletType",
+        "lifetime": 65.5,
+        "speed": 8,
+        "drawSize": 75,
+        "layer": 90,
+        "hitEffect": "blastExplosion",
+        "shootEffect": "shootBig",
+        "smokeEffect": "shootSmokeTitan",
+        "despawnSound": "explosion",
+        "splashDamage": 130,
+        "scaledSplashDamage": true,
+        "keepVelocity": false,
+        "reflectable": false,
+        "range": 375,
+        "despawnHit": true,
+        "hitColor": "#a393feff",
+        "trailColor": "#6d56beff",
+        "trailLength": 0,
+        "trailWidth": 0,
+        "splashDamageRadius": 33,
+        "lightningType": "damageLightning",
+        "lightRadius": 20,
+        "backColor": "#ffffffff",
+        "frontColor": "#ffffffff",
+        "width": 12,
+        "height": 20,
+        "sprite": "dp-eradicate-missile-outline",
+        "bulletInterval": 1,
+        "intervalRandomSpread": 0,
+        "intervalBullet": {
+          "type": "BulletType",
+          "speed": 0,
+          "lifetime": 12,
+          "damage": 0,
+          "keepVelocity": false,
+          "collides": false,
+          "collidesAir": false,
+          "collidesGround": false,
+          "collidesTiles": false,
+          "hittable": false,
+          "absorbable": false,
+          "reflectable": false,
+          "despawnEffect": "none",
+          "hitEffect": "none",
+          "shootEffect": "none",
+          "smokeEffect": "none",
+          "parts": [
+            {
+              "type": "RegionPart",
+              "outline": false,
+              "name": "circle-shadow",
+              "layer": 89.8,
+              "blending": "additive",
+              "xScl": 0.25,
+              "yScl": 0.7,
+              "y": -4,
+              "color": "A393FE3F",
+              "colorTo": "A393FE00",
+              "progress": "life",
+              "moves": [
+                {
+                  "gx": -0.125,
+                  "gy": -0.25,
+                  "progress": "life"
+                }
+              ]
+            },
+            {
+              "type": "RegionPart",
+              "outline": false,
+              "name": "circle-shadow",
+              "layer": 89.8,
+              "blending": "additive",
+              "xScl": 0.25,
+              "yScl": 0.7,
+              "color": "FFD37F00",
+              "colorTo": "FFD37F7F",
+              "progress": {
+                "type": "life",
+                "op": "compress",
+                "start": 0,
+                "end": 0.1
+              },
+              "moves": [
+                {
+                  "gx": -0.25,
+                  "gy": -0.5,
+                  "progress": {
+                    "type": "life",
+                    "op": "compress",
+                    "start": 0,
+                    "end": 0.35
+                  }
+                }
+              ]
+            }
+          ],
+          "layer": 89.9,
+          "targetBlocks": false,
+          "targetMissiles": false
+        },
+        "trailChance": 0,
+        "homingRange": 500,
+        "homingPower": 0.16,
+        "homingDelay": 0.1,
+        "hittable": false,
+        "absorbable": false
+      },
+      "name": "eradicate-weapon-2",
+      "ignoreRotation": true
     },
     {
       "type": "Weapon",
-      "name": "quell-weapon",
       "rotate": true,
       "rotateSpeed": 2,
       "shake": 1,
       "recoil": 1,
-      "recoilTime": 110,
+      "recoilTime": 10,
       "x": 0,
       "y": 25,
       "shoot": {
-        "type": "ShootPattern",
-        "shots": 2,
-        "firstShotDelay": 7.7
+        "type": "ShootPattern"
       },
       "rotationLimit": 30,
       "otherSide": 1,
       "layerOffset": -0.001,
       "shootSound": "shootMissileSmall",
       "shootSoundVolume": 0.4,
-      "bullet": {
-        "type": "BulletType",
-        "recoil": 0,
-        "speed": 4,
-        "shootEffect": "sparkShoot",
-        "smokeEffect": "shootSmokeTitan",
-        "collidesAir": false,
-        "range": 612,
-        "hitColor": "#a393feff",
-        "spawnUnit": "dp-eradicate-missile-unit",
-        "lightningType": "damageLightningGround",
-        "lightRadius": 20,
-        "scaleLife": true
-      },
       "ignoreRotation": true,
       "autoTarget": true,
-      "reload": 15.4
+      "reload": 14.4,
+      "bullet": {
+        "type": "MissileBulletType",
+        "lifetime": 65.5,
+        "speed": 8,
+        "drawSize": 75,
+        "layer": 90,
+        "hitEffect": "blastExplosion",
+        "shootEffect": "shootBig",
+        "smokeEffect": "shootSmokeTitan",
+        "despawnSound": "explosion",
+        "splashDamage": 130,
+        "scaledSplashDamage": true,
+        "keepVelocity": false,
+        "reflectable": false,
+        "range": 375,
+        "despawnHit": true,
+        "hitColor": "#a393feff",
+        "trailColor": "#6d56beff",
+        "trailLength": 0,
+        "trailWidth": 0,
+        "splashDamageRadius": 33,
+        "lightningType": "damageLightning",
+        "lightRadius": 20,
+        "backColor": "#ffffffff",
+        "frontColor": "#ffffffff",
+        "width": 12,
+        "height": 20,
+        "sprite": "dp-eradicate-missile-outline",
+        "bulletInterval": 1,
+        "intervalRandomSpread": 0,
+        "intervalBullet": {
+          "type": "BulletType",
+          "speed": 0,
+          "lifetime": 12,
+          "damage": 0,
+          "keepVelocity": false,
+          "collides": false,
+          "collidesAir": false,
+          "collidesGround": false,
+          "collidesTiles": false,
+          "hittable": false,
+          "absorbable": false,
+          "reflectable": false,
+          "despawnEffect": "none",
+          "hitEffect": "none",
+          "shootEffect": "none",
+          "smokeEffect": "none",
+          "parts": [
+            {
+              "type": "RegionPart",
+              "outline": false,
+              "name": "circle-shadow",
+              "layer": 89.8,
+              "blending": "additive",
+              "xScl": 0.25,
+              "yScl": 0.7,
+              "y": -4,
+              "color": "A393FE3F",
+              "colorTo": "A393FE00",
+              "progress": "life",
+              "moves": [
+                {
+                  "gx": -0.125,
+                  "gy": -0.25,
+                  "progress": "life"
+                }
+              ]
+            },
+            {
+              "type": "RegionPart",
+              "outline": false,
+              "name": "circle-shadow",
+              "layer": 89.8,
+              "blending": "additive",
+              "xScl": 0.25,
+              "yScl": 0.7,
+              "color": "FFD37F00",
+              "colorTo": "FFD37F7F",
+              "progress": {
+                "type": "life",
+                "op": "compress",
+                "start": 0,
+                "end": 0.1
+              },
+              "moves": [
+                {
+                  "gx": -0.25,
+                  "gy": -0.5,
+                  "progress": {
+                    "type": "life",
+                    "op": "compress",
+                    "start": 0,
+                    "end": 0.35
+                  }
+                }
+              ]
+            }
+          ],
+          "layer": 89.9,
+          "targetBlocks": false,
+          "targetMissiles": false
+        },
+        "trailChance": 0,
+        "homingPower": 0.16,
+        "homingRange": 500,
+        "homingDelay": 0.1,
+        "hittable": false,
+        "absorbable": false
+      },
+      "alternate": false,
+      "inaccuracy": 10,
+      "mirror": false,
+      "name": "eradicate-weapon-3"
     }
   ],
   "engines": [
@@ -247,7 +536,7 @@
   "shownPlanets": [
     "erekir"
   ],
-  "speed": 1.2,
+  "speed": 1.3,
   "buildSpeed": 0.01,
   "credit": "bumm"
 }
