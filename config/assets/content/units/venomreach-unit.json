@@ -311,7 +311,7 @@ trailLength: 9
 trailColor: "c45edd"
 hitEffect: sapExplosion
 hitSound: shockBullet
-status: disarmed
+status: dp-pierced
 statusDuration: 120
 }
 }
