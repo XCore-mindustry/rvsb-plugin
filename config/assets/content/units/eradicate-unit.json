@@ -110,7 +110,7 @@
         }
       ],
       "baseRotation": 320,
-      "reload": 10.5,
+      "reload": 14.5,
       "autoTarget": true,
       "ignoreRotation": true,
       "bullet": {
@@ -225,7 +225,7 @@
       "type": "Weapon",
       "rotate": true,
       "rotateSpeed": 0.5,
-      "reload": 10.5,
+      "reload": 14.5,
       "inaccuracy": 40,
       "recoil": 1,
       "recoilTime": 20,
@@ -390,7 +390,7 @@
       "shootSoundVolume": 0.4,
       "ignoreRotation": true,
       "autoTarget": true,
-      "reload": 14.4,
+      "reload": 18.4,
       "bullet": {
         "type": "MissileBulletType",
         "lifetime": 65.5,
