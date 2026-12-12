@@ -2,6 +2,7 @@ package net.voiddustry.redvsblue.util;
 
 import arc.Events;
 import arc.files.Fi;
+import arc.struct.ObjectMap;
 import arc.struct.Seq;
 import arc.util.Log;
 import arc.util.Strings;
@@ -14,6 +15,8 @@ import mindustry.game.Team;
 import mindustry.gen.Call;
 import mindustry.gen.Groups;
 import mindustry.gen.Player;
+import mindustry.maps.Map;
+import mindustry.mod.data.PatchAsset;
 import mindustry.world.Block;
 import mindustry.world.Tile;
 import mindustry.world.blocks.defense.BaseShield;
@@ -27,6 +30,8 @@ import net.voiddustry.redvsblue.game.crux.StrengthSpawner;
  */
 public final class SpawnShields {
     private static final String CONFIG = "rvsbUnits/spawnShield";
+    /** Server data patch carrying the per-map radius to clients; replaced on every map load. */
+    private static final String PATCH_PATH = "server-assets/patches/zz-rvsb-spawn-shield.json";
 
     private static boolean enabled = true;
     private static String blockName = "dp-spawn-shield";
@@ -35,6 +40,12 @@ public final class SpawnShields {
 
     private static boolean allMaps;
     private static final Seq<String> maps = new Seq<>();
+    /** Per-map radius overrides, keyed by lower-case map file name or display name. */
+    private static final ObjectMap<String, Float> mapRadius = new ObjectMap<>();
+    /** Map that is about to be loaded (set by the map vote); null when unknown. */
+    private static Map pendingMap;
+    /** Radius sent to clients for the current world, or -1 if no patch was applied. */
+    private static float patchedRadius = -1f;
 
     private static boolean activationEnabled = true;
     private static float activationHp = 1000f;
@@ -53,8 +64,26 @@ public final class SpawnShields {
     /** Registers the world-load hook and the activation timer. Safe to call more than once. */
     public static synchronized void init() {
         load();
+        // Block fields are not synced: clients draw the shield and push their own units with the
+        // radius from their copy of the block. So the radius travels as a data patch that is
+        // embedded into the world data, added while the new map's patches are being loaded.
+        Events.on(EventType.DataPatchLoadEvent.class, event -> {
+            load();
+            event.assets.remove(a -> PATCH_PATH.equals(a.path));
+            patchedRadius = -1f;
+            if (!enabled) return;
+            float r = pendingMap != null ? radiusFor(pendingMap.file.nameWithoutExtension(),
+                    Strings.stripColors(pendingMap.name())) : radius;
+            if (r <= 0f) return;
+            PatchAsset patch = new PatchAsset("{\"name\":\"rvsb spawn shield radius\",\"block."
+                    + blockName + "\":{\"radius\":" + r + "}}");
+            patch.setPath(PATCH_PATH);
+            event.assets.add(patch);
+            patchedRadius = r;
+        });
         Events.on(EventType.WorldLoadEvent.class, event -> {
             load();
+            pendingMap = null;
             worldGen++;
             placedThisWorld = false;
             announced = false;
@@ -70,6 +99,7 @@ public final class SpawnShields {
         health = 2147483000;
         allMaps = false;
         maps.clear();
+        mapRadius.clear();
         activationEnabled = true;
         activationHp = 1000f;
         activationDelay = 20f;
@@ -97,6 +127,12 @@ public final class SpawnShields {
                     if (!name.isEmpty()) maps.add(name);
                 }
             }
+            if (root.has("mapRadius")) {
+                for (var entry : root.get("mapRadius").asObject()) {
+                    String name = entry.key.trim().toLowerCase();
+                    if (!name.isEmpty()) mapRadius.put(name, entry.value.asFloat());
+                }
+            }
             if (root.has("activation")) {
                 Jval activation = root.get("activation");
                 activationEnabled = activation.getBool("enabled", true);
@@ -118,6 +154,17 @@ public final class SpawnShields {
 
     private static String mapName() {
         return Vars.state.map != null ? Strings.stripColors(Vars.state.map.name()) : "";
+    }
+
+    /** Call right before {@code world.loadMap(map)} so the new map's radius reaches clients. */
+    public static void prepare(Map map) {
+        pendingMap = map;
+    }
+
+    private static float radiusFor(String file, String display) {
+        Float r = mapRadius.get(file.toLowerCase());
+        if (r == null) r = mapRadius.get(display.toLowerCase());
+        return r != null ? r : radius;
     }
 
     private static boolean activeForMap() {
@@ -183,7 +230,14 @@ public final class SpawnShields {
             return;
         }
 
-        if (radius > 0f) shieldBlock.radius = radius;
+        float r = radiusFor(mapFile(), mapName());
+        if (patchedRadius > 0f && Math.abs(patchedRadius - r) > 0.01f) {
+            // Map loaded outside the vote (host/load command): clients got another radius, keep both sides equal.
+            Log.warn("[SpawnShields] map '@' was loaded without prepare(); using radius @ instead of @",
+                    mapName(), patchedRadius, r);
+            r = patchedRadius;
+        }
+        if (r > 0f) shieldBlock.radius = r;
         if (health > 0) shieldBlock.health = health;
 
         int placed = 0, skipped = 0;

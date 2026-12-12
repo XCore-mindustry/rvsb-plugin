@@ -44,9 +44,9 @@ abilities: [
     angleOffset: -35
     x: 0
     y: -13
-    regen: 1
+    regen: 1.5
     max: 1000
-    cooldown: 480
+    cooldown: 360
     width: 1.8
     whenShooting: false
     chanceDeflect: -1
@@ -60,9 +60,9 @@ abilities: [
     angleOffset: -21
     x: 0
     y: -13
-    regen: 1
+    regen: 1.5
     max: 1000
-    cooldown: 480
+    cooldown: 360
     width: 1.8
     whenShooting: false
     chanceDeflect: -1
@@ -76,9 +76,9 @@ abilities: [
     angleOffset: -7
     x: 0
     y: -13
-    regen: 1
+    regen: 1.5
     max: 1000
-    cooldown: 480
+    cooldown: 360
     width: 1.8
     whenShooting: false
     chanceDeflect: -1
@@ -92,9 +92,9 @@ abilities: [
     angleOffset: 7
     x: 0
     y: -13
-    regen: 1
+    regen: 1.5
     max: 1000
-    cooldown: 480
+    cooldown: 360
     width: 1.8
     whenShooting: false
     chanceDeflect: -1
@@ -108,9 +108,9 @@ abilities: [
     angleOffset: 21
     x: 0
     y: -13
-    regen: 1
+    regen: 1.5
     max: 1000
-    cooldown: 480
+    cooldown: 360
     width: 1.8
     whenShooting: false
     chanceDeflect: -1
@@ -124,9 +124,9 @@ abilities: [
     angleOffset: 35
     x: 0
     y: -13
-    regen: 1
+    regen: 1.5
     max: 1000
-    cooldown: 480
+    cooldown: 360
     width: 1.8
     whenShooting: false
     chanceDeflect: -1
@@ -387,12 +387,12 @@ weapons: [
       sprite: bullet
       speed: 28
       lifetime: 14
-      damage: 260
+      damage: 150
       width: 2.6
       height: 42
       pierceArmor: true
       hitSize: 6
-      splashDamage: 45
+      splashDamage: 30
       splashDamageRadius: 22
       status: melting
       statusDuration: 180
@@ -439,7 +439,7 @@ weapons: [
         type: ShrapnelBulletType
         length: 50
         width: 5
-        damage: 30
+        damage: 15
         serrations: 4
         serrationLenScl: 5
         serrationWidth: 3
@@ -589,7 +589,7 @@ weapons: [
       speed: 6.5
       drag: 0.014
       lifetime: 60
-      damage: 14
+      damage: 4
       // small blobs: armour would eat almost all of it, so fire ignores armour
       pierceArmor: true
       buildingDamageMultiplier: 2
@@ -601,7 +601,7 @@ weapons: [
       reflectable: false
       keepVelocity: false
       collidesTeam: false
-      splashDamage: 4
+      splashDamage: 2
       splashDamageRadius: 12
       // every blob leaves molten slag around where it lands
       puddleLiquid: slag
@@ -788,7 +788,7 @@ weapons: [
 
       despawnSound: explosion
       despawnHit: true
-      splashDamage: 650
+      splashDamage: 280
       splashDamageRadius: 40
       armorMultiplier: 1.2
       hitShake: 4
@@ -829,7 +829,7 @@ weapons: [
     }
     bullet: {
       type: ContinuousLaserBulletType
-      damage: 110
+      damage: 45
       pierceArmor: true
       // pierces everything: no unit/block cap, not stopped by laser-absorbing walls (plastanium)
       pierceCap: -1

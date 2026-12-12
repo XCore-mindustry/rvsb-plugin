@@ -11,7 +11,15 @@
 {
     enabled: true
     block: "dp-spawn-shield"
-    radius: 120
+    // default shield radius in world units (8 = 1 tile); sent to clients on every map load
+    radius: 100
+    // per-map radius; key = map file name (without .msav) or display name, case-insensitive
+    mapRadius: {
+        "nexus": 160
+        "archipelago": 180
+        "lab": 140
+        "mineshaft": 140
+    }
     health: 2147483000
 
     // All currently installed maps; remove a line to skip that map.
@@ -57,7 +65,7 @@
 
     activation: {
         enabled: true
-        hp: 10000
+        hp: 7
         delay: 20
         metric: "decaying"
         spawner: ""

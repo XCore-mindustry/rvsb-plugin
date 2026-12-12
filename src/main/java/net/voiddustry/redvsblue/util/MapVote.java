@@ -62,6 +62,7 @@ public class MapVote {
                         this.cancel();
                         reloadWorld(() -> {
                             mindustry.maps.Map target = getMostVotedMap();
+                            SpawnShields.prepare(target);
                             Vars.world.loadMap(target, target.applyRules(Vars.state.rules.mode()));
                         });
                     }
