@@ -65,7 +65,7 @@
 
     activation: {
         enabled: true
-        hp: 7
+        hp: 7000
         delay: 20
         metric: "decaying"
         spawner: ""
