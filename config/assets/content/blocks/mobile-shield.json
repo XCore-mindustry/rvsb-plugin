@@ -1,0 +1,7 @@
+// Purchase token for the mobile shield unit: the plugin never builds this block, it spawns
+// dp-mobile-shield-unit in its place (see MobileShields).
+type: Wall
+name: mobile-shield
+size: 2
+health: 100
+category: logic

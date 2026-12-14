@@ -272,7 +272,10 @@ public class UpdateConstructBlocks implements Runnable {
                   //Log.info("Attempting to consume " + cost + " ,from player " + player);
                   if (RedVsBluePlugin.players.get(player.uuid()).getScore()>=cost && cost!=0) {
                     //Log.info("finishing construction");
-                    if (isStationBlock(bp.block)) {
+                    if (MobileShields.isBlock(bp.block)) {
+                      MobileShields.buy(player, tile);
+                      u.plans().removeFirst();
+                    } else if (isStationBlock(bp.block)) {
                       if (isConquerTurret(bp.block)) {
                         RedVsBluePlugin.players.get(player.uuid()).subtractScore(cost);
                         Call.constructFinish(tile, bp.block, null, (byte) bp.rotation, player.team(), bp.config);

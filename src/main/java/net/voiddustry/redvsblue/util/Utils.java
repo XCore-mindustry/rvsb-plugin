@@ -21,6 +21,7 @@ import net.voiddustry.redvsblue.PlayerData;
 import net.voiddustry.redvsblue.game.crux.StageUnits;
 import net.voiddustry.redvsblue.game.starting_menu.StartingItems;
 import net.voiddustry.redvsblue.game.starting_menu.StartingMenu;
+import net.voiddustry.redvsblue.game.building.TankBuildMenu;
 import net.voiddustry.redvsblue.game.stations.*;
 import net.voiddustry.redvsblue.game.stats.MapStats;
 
@@ -145,7 +146,7 @@ public class Utils {
 
         state.rules.teams.get(Team.malis).blockHealthMultiplier = 2;
 
-        Call.setRules(state.rules);
+        TankBuildMenu.refreshAll();
     }
 
     public static void launchGameStartTimer() {
@@ -341,9 +342,11 @@ public class Utils {
     }
 
     /** Missiles are unit projectiles, not real combat units; the balancer must ignore them. */
+    /** Missiles and other non-combat helpers (mobile shields): left out of strength, population and game-over counts. */
     public static boolean isMissile(Unit unit) {
         if (unit == null || unit.type == null) return false;
-        return unit.type instanceof MissileUnitType || unit.type.name.contains("missile");
+        return unit.type instanceof MissileUnitType || unit.type.name.contains("missile")
+                || MobileShields.isUnit(unit);
     }
 
     public static void spawnBoss() {

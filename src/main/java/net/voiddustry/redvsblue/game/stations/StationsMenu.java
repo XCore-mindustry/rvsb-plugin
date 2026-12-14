@@ -22,6 +22,7 @@ public class StationsMenu {
                     case 4 -> Laboratory.buyLab(player, null);
                     case 5 -> Recycler.buyRecycler(player, null);
                     case 6 -> Booster.buyBooster(player, null);
+                    case 7 -> MobileShields.buy(player, null);
                 }
             });
 
@@ -37,6 +38,7 @@ public class StationsMenu {
                     { Bundle.get("stations.buttons.lab", player.locale)},
                     { Bundle.get("stations.buttons.recycler", player.locale)},
                     { Bundle.get("stations.buttons.booster", player.locale)},
+                    { Bundle.get("stations.buttons.mobile-shield", player.locale)},
                     { Bundle.get("stations.buttons.close", player.locale)}
             };
 

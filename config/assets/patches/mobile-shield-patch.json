@@ -1,0 +1,13 @@
+block.dp-mobile-shield: {
+    requirements: [dormant-cyst/300]
+    category: logic
+    region: shielded-wall
+    uiIcon: shielded-wall
+    fullIcon: shielded-wall
+}
+unit.dp-mobile-shield-unit: {
+    region: clear
+    uiIcon: shielded-wall
+    fullIcon: shielded-wall
+    shadowRegion: clear
+}

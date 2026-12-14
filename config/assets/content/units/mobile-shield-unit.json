@@ -1,0 +1,59 @@
+// Mobile shield: a hovering 4x4 shield with no body, bought from the blue build menu.
+// It is only an arc shield; the plugin (MobileShields) routes any damage that reaches the unit's
+// health into the shield and kills the unit the moment the shield breaks.
+type: hover
+hovering: true
+health: 1000000
+armor: 0
+hitSize: 16
+speed: 1.1
+accel: 0.08
+drag: 0.12
+rotateSpeed: 0
+// not part of unit physics: nothing can push it (enemies are still pushed out by the arc)
+physics: false
+faceTarget: false
+canDrown: false
+useUnitCap: false
+// payload carriers (oct, disrupt, mega...) cannot pick it up
+allowedInPayloads: false
+createWreck: false
+createScorch: false
+drawBody: false
+drawCell: false
+drawItems: false
+drawShields: false
+drawSoftShadow: false
+outlines: false
+engineSize: 0
+engines: []
+deathExplosionEffect: none
+fallEffect: none
+abilities: [
+  {
+    type: ShieldArcAbility
+    radius: 24
+    width: 3
+    angle: 360
+    angleOffset: 0
+    max: 10000
+    regen: 4.1667
+    cooldown: 60
+    whenShooting: false
+    pushUnits: true
+    chanceDeflect: -1
+    drawArc: false
+  }
+]
+parts: [
+  // one solid square on the shield layer: the shield shader draws the edge and the striped fill itself,
+  // like vanilla force fields (an outline here would get edged on both sides and look like a ring)
+  {
+    type: ShapePart
+    sides: 4
+    radius: 22.63
+    rotation: 45
+    color: "4169e1"
+    layer: 125
+  }
+]

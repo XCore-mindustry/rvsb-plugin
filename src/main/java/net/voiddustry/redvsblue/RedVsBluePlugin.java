@@ -126,6 +126,7 @@ public class RedVsBluePlugin extends Plugin {
             }
             stage++;
             restartStageClock();
+            TankBuildMenu.refreshAll();
             spawnBoss();
             announceBundled("game.new-stage", 15, stage);
             ClassChooseMenu.updateUnitsMap();
@@ -168,6 +169,7 @@ public class RedVsBluePlugin extends Plugin {
         BlueRespawn.init();
         MapAreaGuard.init();
         SpawnShields.init();
+        net.voiddustry.redvsblue.game.stations.MobileShields.init();
         StationButtons.init();
         EvolutionMenu.init();
         
@@ -484,7 +486,7 @@ public class RedVsBluePlugin extends Plugin {
             hitboxLabels.clear();
 
 
-            Call.setRules(Vars.state.rules);
+            TankBuildMenu.refreshAll();
 
 
         }, 10));

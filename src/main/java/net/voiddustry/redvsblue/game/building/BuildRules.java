@@ -59,6 +59,9 @@ public class BuildRules {
         int cost = cost(block);
         if (cost <= 0 || Vars.state.rules.isBanned(block)) return false;
 
+        if (MobileShields.isBlock(block) && (!MobileShields.available()
+                || MobileShields.count(player.uuid()) >= MobileShields.LIMIT)) return false;
+
         if (isStation(block)) {
             if (ownsStation(block, player.uuid())) return false;
             if (!tile.block().isAir() || tile.floor() == Blocks.empty) return false;
