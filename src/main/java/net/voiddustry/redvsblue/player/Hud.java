@@ -50,7 +50,7 @@ public class Hud {
                     RedVsBluePlugin.players.put(player.uuid(), new PlayerData(player));
                 }
         
-                String textHud = (data.getLevel() == 5)? "[scarlet]Max" : "[accent]" + data.getExp() + " / " + data.getMaxExp();
+                String textHud = (data.getLevel() >= BlueLevels.maxLevel())? "[scarlet]Max" : "[accent]" + data.getExp() + " / " + data.getMaxExp();
       
                 String hudText = "";
                 if (!(player.unit() == null)) {

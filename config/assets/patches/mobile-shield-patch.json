@@ -1,5 +1,5 @@
 block.dp-mobile-shield: {
-    requirements: [dormant-cyst/300]
+    requirements: [dormant-cyst/400]
     category: logic
     region: shielded-wall
     uiIcon: shielded-wall

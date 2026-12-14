@@ -18,6 +18,7 @@ import mindustry.world.blocks.environment.Prop;
 import mindustry.world.blocks.environment.TallBlock;
 import net.voiddustry.redvsblue.Bundle;
 import net.voiddustry.redvsblue.PlayerData;
+import net.voiddustry.redvsblue.player.BlueLevels;
 import net.voiddustry.redvsblue.game.crux.StageUnits;
 import net.voiddustry.redvsblue.game.starting_menu.StartingItems;
 import net.voiddustry.redvsblue.game.starting_menu.StartingMenu;
@@ -286,9 +287,9 @@ public class Utils {
     }
 
     public static void processLevel(Player player, PlayerData data) {
-        if (data.getLevel() < 5 && data.getExp() >= data.getMaxExp()) {
+        if (data.getLevel() < BlueLevels.maxLevel() && data.getExp() >= data.getMaxExp()) {
             int expLimit = data.getExp();
-            int expLimitToSet = expLimit + expLimit / 4;
+            int expLimitToSet = BlueLevels.nextLevelExp(expLimit);
 
             data.setMaxExp(expLimitToSet);
             data.setExp(0);

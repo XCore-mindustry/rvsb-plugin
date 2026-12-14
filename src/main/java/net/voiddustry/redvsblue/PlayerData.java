@@ -7,6 +7,7 @@ import mindustry.gen.Player;
 import mindustry.gen.Unit;
 import mindustry.type.UnitType;
 import net.voiddustry.redvsblue.util.Utils;
+import net.voiddustry.redvsblue.player.BlueLevels;
 import net.voiddustry.redvsblue.game.stats.MapStats;
 
 @SuppressWarnings("unused")
@@ -40,7 +41,7 @@ public class PlayerData {
         this.selectedBoss = UnitTypes.mace;
         this.level = 1;
         this.exp = 0;
-        this.maxExp = 50;
+        this.maxExp = BlueLevels.firstLevelExp();
         this.lastEvolutionTime = 0;
         this.lastRedeemTime = 0;
     }

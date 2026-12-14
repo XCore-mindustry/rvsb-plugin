@@ -1,0 +1,11 @@
+// Blue player levels. Every red unit killed gives 1 exp.
+// The level multiplies the points paid per kill (level 3 = x3).
+
+// Kills needed to reach level 2.
+firstLevelExp: 65
+
+// Each next level needs this much more than the previous one (0.25 = +25%).
+growth: 0
+
+// Highest level.
+maxLevel: 5

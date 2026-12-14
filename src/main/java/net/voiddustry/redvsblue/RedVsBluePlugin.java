@@ -53,8 +53,10 @@ import net.voiddustry.redvsblue.game.starting_menu.StartingMenu;
 import net.voiddustry.redvsblue.game.stations.*;
 import net.voiddustry.redvsblue.game.units.SpecialUnits;
 import net.voiddustry.redvsblue.game.units.special.Serverminate;
+import net.voiddustry.redvsblue.player.BlueLevels;
 import net.voiddustry.redvsblue.player.Hud;
 import net.voiddustry.redvsblue.player.Premium;
+import net.voiddustry.redvsblue.util.ConfigWatcher;
 import net.voiddustry.redvsblue.util.MapAreaGuard;
 import net.voiddustry.redvsblue.util.MapVote;
 import net.voiddustry.redvsblue.util.MenuGuard;
@@ -154,6 +156,7 @@ public class RedVsBluePlugin extends Plugin {
         Log.info("&gRedVsBlue Plugin &rStarted!");
 
         LInstructions.register();
+        BlueLevels.load();
         Utils.initRules();
         Utils.initTimers();
         Utils.loadContent();
@@ -169,6 +172,7 @@ public class RedVsBluePlugin extends Plugin {
         BlueRespawn.init();
         MapAreaGuard.init();
         SpawnShields.init();
+        ConfigWatcher.init();
         net.voiddustry.redvsblue.game.stations.MobileShields.init();
         StationButtons.init();
         EvolutionMenu.init();
@@ -386,6 +390,7 @@ public class RedVsBluePlugin extends Plugin {
             initRules();
 
             StagePacing.load();
+            BlueLevels.load();
             CruxSpawning.load();
             finalStage = StagePacing.finalStage();
             gamesUntilRestart = StagePacing.gamesUntilRestart();
@@ -403,6 +408,7 @@ public class RedVsBluePlugin extends Plugin {
                     data.setUnit(null);
                     data.setExp(0);
                     data.setLevel(1);
+                    data.setMaxExp(BlueLevels.firstLevelExp());
                     data.setScore(0);
                 }
             });
@@ -1274,6 +1280,7 @@ public class RedVsBluePlugin extends Plugin {
                 data.setUnit(null);
                 data.setExp(0);
                 data.setLevel(1);
+                data.setMaxExp(BlueLevels.firstLevelExp());
                 data.setScore(0);
             }
         });

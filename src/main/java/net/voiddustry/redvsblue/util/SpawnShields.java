@@ -92,7 +92,7 @@ public final class SpawnShields {
         Timer.schedule(SpawnShields::tick, 1f, 1f);
     }
 
-    private static void load() {
+    static void load() {
         enabled = true;
         blockName = "dp-spawn-shield";
         radius = 64f;

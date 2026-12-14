@@ -36,8 +36,8 @@ abilities: [
     width: 3
     angle: 360
     angleOffset: 0
-    max: 10000
-    regen: 4.1667
+    max: 25000
+    regen: 8.3333
     cooldown: 60
     whenShooting: false
     pushUnits: true
