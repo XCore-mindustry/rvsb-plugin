@@ -4,7 +4,7 @@
     { "stage": 2,  "units": ["crawler", "dagger", "mace"], "bosses": ["horizon"] },
     { "stage": 3,  "units": ["crawler", "dagger", "mace"], "bosses": ["locus"] },
     { "stage": 4,  "units": ["crawler", "merui", "dagger", "mace", "stell"], "bosses": ["quasar"] },
-    { "stage": 5,  "units": ["locus", "merui", "stell", "mace", "atrax"], "bosses": ["avert"] },
+    { "stage": 5,  "units": ["crawler","merui", "stell", "mace", "atrax"], "bosses": ["avert"] },
     { "stage": 6,  "units": ["pulsar", "elude", "locus", "nova", "cleroi"], "bosses": ["dp-aractid-unit"] },
     { "stage": 7,  "units": ["cleroi", "flare", "horizon", "zenith", "locus"], "bosses": ["precept"], "bossCount": 2 },
     { "stage": 8,  "units": ["fortress", "cleroi", "locus", "avert", "dp-bastion-unit"], "bosses": ["tecta"] },
