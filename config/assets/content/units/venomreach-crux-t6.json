@@ -84,7 +84,7 @@ legPairOffset: 3
 legLengthScl: 0.93
 legSpeed: 0.18
 legSplashDamage: 4040
-legSplashRange: 35
+legSplashRange: 80
 rippleScale: 2.6
 stepShake: 1.2
 hovering: true
@@ -171,7 +171,7 @@ type: SapBulletType
 sapStrength: 1
 buildingDamageMultiplier: 99999
 length: 200
-damage: 192
+damage: 700
 width: 1
 lifetime: 35
 knockback: -2
