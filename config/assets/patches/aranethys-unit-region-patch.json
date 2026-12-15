@@ -1,11 +1,11 @@
 // aranethys boss, author: alphy (player copy of the crux-t6 boss)
 unit.dp-aranethys-unit: {
-	footRegion: arkyid-foot
+	footRegion: dp-aranethys-foot
 	uiIcon: dp-aranethys-crux-t6-ui
 	cellRegion: quad-cell
-	legRegion: arkyid-leg
+	legRegion: dp-aranethys-leg
 	region: toxopid
-	legBaseRegion: toxopid-leg-base
+	legBaseRegion: dp-aranethys-leg-base
 	fullIcon: dp-aranethys-crux-t6-full
 	shadowRegion: dp-aranethys-crux-t6-shadow
 }

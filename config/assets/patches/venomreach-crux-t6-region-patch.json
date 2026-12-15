@@ -1,11 +1,11 @@
 // venomreach boss
 unit.dp-venomreach-crux-t6: {
-	footRegion: arkyid-foot
+	footRegion: dp-venomreach-foot
 	uiIcon: dp-venomreach-crux-t6-ui
 	cellRegion: toxopid-cell
-	legRegion: arkyid-leg
+	legRegion: dp-venomreach-leg
 	region: toxopid
-	legBaseRegion: toxopid-leg-base
+	legBaseRegion: dp-venomreach-leg-base
 	fullIcon: dp-venomreach-crux-t6-full
 	shadowRegion: dp-venomreach-crux-t6-shadow
 }

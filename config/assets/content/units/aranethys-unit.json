@@ -1,5 +1,4 @@
 // aranethys (player unit), author: alphy
-type: legs
 buildSpeed: 0.01
 name: Aranethys
 hideDetails: false
@@ -11,7 +10,7 @@ type: legs
 allowLegStep: true
 legCount: 8
 legLength: 42
-legExtension: -8
+legExtension: -12.25
 legBaseOffset: 8
 legMoveSpace: 0.8
 legPairOffset: 3

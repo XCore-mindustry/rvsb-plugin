@@ -1,5 +1,4 @@
 // aranethys boss, author: alphy
-type: legs
 name: Aranethys
 hideDetails: false
 flying: false
@@ -10,7 +9,7 @@ type: legs
 allowLegStep: true
 legCount: 8
 legLength: 42
-legExtension: -8
+legExtension: -12.25
 legBaseOffset: 8
 legMoveSpace: 0.8
 legPairOffset: 3

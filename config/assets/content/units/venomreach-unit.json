@@ -1,5 +1,4 @@
 // venomreach (player unit)
-type: legs
 buildSpeed: 0.01
 name: Venomreach
 credit: alphy
@@ -77,15 +76,15 @@ groundLayer: 75.5
 type: legs
 allowLegStep: true
 legCount: 8
-legLength: 55
+legLength: 105
 legExtension: -12
 legBaseOffset: 7
 legMoveSpace: 0.8
 legPairOffset: 3
 legLengthScl: 0.93
 legSpeed: 0.18
-legSplashDamage: 202
-legSplashRange: 60
+legSplashDamage: 4040
+legSplashRange: 35
 rippleScale: 2.6
 stepShake: 1.2
 hovering: true
@@ -149,18 +148,18 @@ outline: false
 layerOffset: 0.0002
 }
 {
-name: "spiroct-weapon"
-xScl: 0.6
-yScl: 1.6
+name: "dp-venomreach-front-impale"
+xScl: 0.7
+yScl: 0.7
 x: 3
 y: 6
 outline: false
 layerOffset: 0.0003
 }
 {
-name: "spiroct-weapon"
-xScl: -0.6
-yScl: 1.6
+name: "dp-venomreach-front-impale"
+xScl: -0.7
+yScl: 0.7
 x: -3
 y: 6
 outline: false
@@ -203,25 +202,8 @@ ejectEffect: none
 shootSound: shootMalign
 parts: [
 {
-name: "mount-purple-weapon"
-xScl: 1.6
-yScl: 1.2
-outline: false
-layerOffset: 0.0001
-}
-{
-name: "spiroct-weapon"
-xScl: 0.8
-yScl: 0.8
-y: -3
-outline: false
-layerOffset: 0.0002
-}
-{
-name: "mount-purple-weapon"
-xScl: 0.6
-yScl: 1.5
-y: 4
+name: "dp-venomreach-side-spike"
+xScl: 1
 outline: false
 layerOffset: 0.0003
 }
@@ -270,25 +252,8 @@ firstShotDelay: 80
 }
 parts: [
 {
-name: "mount-purple-weapon"
-xScl: -1.6
-yScl: 1.2
-outline: false
-layerOffset: 0.0001
-}
-{
-name: "spiroct-weapon"
-xScl: -0.8
-yScl: 0.8
-y: -3
-outline: false
-layerOffset: 0.0002
-}
-{
-name: "mount-purple-weapon"
-xScl: -0.6
-yScl: 1.5
-y: 4
+name: "dp-venomreach-side-spike"
+xScl: -1
 outline: false
 layerOffset: 0.0003
 }
@@ -316,7 +281,7 @@ statusDuration: 120
 }
 }
 {
-name: "large-purple-mount"
+name: "dp-venomreach-susthing"
 top: true
 x: 0
 y: -2
@@ -337,34 +302,9 @@ ejectEffect: none
 shootSound: shootHorizon
 parts: [
 {
-name: "large-purple-mount"
-xScl: 1.5
-yScl: 1.5
+name: "dp-venomreach-susthing"
 outline: false
 layerOffset: 0.0001
-}
-{
-name: "large-purple-mount"
-xScl: 1.1
-yScl: 1.1
-rotation: 45
-outline: false
-layerOffset: 0.0002
-}
-{
-name: "large-purple-mount"
-xScl: 1.1
-yScl: 1.1
-rotation: -45
-outline: false
-layerOffset: 0.0002
-}
-{
-name: "mount-purple-weapon"
-xScl: 0.9
-yScl: 0.9
-outline: false
-layerOffset: 0.0003
 }
 ]
 shoot: {
@@ -592,9 +532,9 @@ outline: false
 layerOffset: 0.0009
 }
 {
-name: "toxopid-cannon"
-xScl: 0.65
-yScl: 1.35
+name: "dp-venomreach-long-gun"
+xScl: 1
+yScl: 1
 y: 6
 outline: false
 layerOffset: 0.0010
