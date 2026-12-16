@@ -455,6 +455,7 @@ public class RedVsBluePlugin extends Plugin {
                 }
             }
 
+            stage = 1;
             Groups.player.each(player -> {
                 if (player != null) {
                     player.team(Team.blue);
@@ -472,7 +473,6 @@ public class RedVsBluePlugin extends Plugin {
             gameRun = false;
             gameover = false;
             hardcore = false;
-            stage = 1;
             restartStageClock();
             StrengthSpawner.reset();
             voting = false;

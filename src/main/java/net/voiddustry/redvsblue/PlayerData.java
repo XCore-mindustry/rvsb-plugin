@@ -32,7 +32,8 @@ public class PlayerData {
         this.uuid = uuid;
         this.ip = ip;
         this.unit = unit;
-        this.score = 15;
+        int stage = RedVsBluePlugin.stage;
+        this.score = stage >= 4 ? 55 : stage == 3 ? 40 : stage == 2 ? 25 : 15;
         this.kills = 0;
         this.team = team;
         this.evolutionStage = 1;

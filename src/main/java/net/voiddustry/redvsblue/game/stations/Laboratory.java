@@ -256,7 +256,7 @@ public class Laboratory {
         if (RedVsBluePlugin.stage == requiredStage) {
             multiplier += 1f;
         } else if (RedVsBluePlugin.stage > requiredStage) {
-            multiplier += 0.75f;
+            multiplier += (float) Math.pow(0.75, RedVsBluePlugin.stage - requiredStage);
         } else {
             multiplier +=
                     1

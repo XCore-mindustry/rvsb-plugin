@@ -72,13 +72,13 @@
 
   "dp-daybreak-unit": { "tier": 8, "stage": 9, "cost": 1400, "evolves": ["dp-midnight-unit"] }
 
-  "dp-venomreach-unit": { "tier": 12, "stage": 12, "cost": 1940, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
-  "dp-aranethys-unit": { "tier": 12, "stage": 12, "cost": 1890, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
+  "dp-venomreach-unit": { "tier": 12, "stage": 12, "cost": 1520, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
+  "dp-aranethys-unit": { "tier": 12, "stage": 12, "cost": 1490, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
   "dp-midnight-unit": { "tier": 12, "stage": 12, "cost": 1910, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
   "dp-poseidon-unit": { "tier": 12, "stage": 12, "cost": 1890, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
   "dp-empire-unit": { "tier": 12, "stage": 12, "cost": 1990, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
-  "dp-omega-unit": { "tier": 12, "stage": 12, "cost": 1720, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
-  "dp-tetraphyllus-unit": { "tier": 12, "stage": 12, "cost": 1730, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
+  "dp-omega-unit": { "tier": 12, "stage": 12, "cost": 1620, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
+  "dp-tetraphyllus-unit": { "tier": 12, "stage": 12, "cost": 1630, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
   "dp-obliterate-unit": { "tier": 12, "stage": 12, "cost": 1720, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
   "dp-eradicate-unit": { "tier": 12, "stage": 12, "cost": 1790, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
   "dp-interdict-unit": { "tier": 12, "stage": 12, "cost": 1850, "evolves": ["dagger", "nova", "merui", "flare", "mono"] }
