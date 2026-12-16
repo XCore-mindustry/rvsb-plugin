@@ -52,23 +52,23 @@
 
   "vanquish": { "tier": 7, "stage": 6, "cost": 250, "evolves": ["conquer"] }
   "dp-stryker-unit": { "tier": 8, "stage": 6, "cost": 320, "evolves": ["dp-devastator-unit"] }
-  "dp-incinerate-unit": { "tier": 8, "stage": 6, "cost": 460, "evolves": ["dp-vulcan-unit"] }
+  "dp-incinerate-unit": { "tier": 8, "stage": 6, "cost": 300, "evolves": ["dp-vulcan-unit"] }
   "collaris": { "tier": 8, "stage": 7, "cost": 1670, "evolves": ["dp-tetraphyllus-unit"] }
   "antumbra": { "tier": 8, "stage": 6, "cost": 180, "evolves": ["eclipse", "sei"] }
   "oct": { "tier": 8, "stage": 8, "cost": 1500, "evolves": ["dp-omega-unit"] }
-  "dp-omni-unit": { "tier": 8, "stage": 8, "cost": 1480, "evolves": ["dp-omega-unit"] }
+  "dp-omni-unit": { "tier": 8, "stage": 7, "cost": 1280, "evolves": ["dp-omega-unit"] }
   "quell": { "tier": 8, "stage": 6, "cost": 280, "evolves": ["disrupt"] }
 
   "reign": { "tier": 8, "stage": 7, "cost": 650, "evolves": ["dp-empire-unit", "dp-sovereign-unit"] }
-  "dp-devastator-unit": { "tier": 9, "stage": 8, "cost": 780, "evolves": ["dp-empire-unit", "dp-sovereign-unit"] }
-  "dp-vulcan-unit": { "tier": 9, "stage": 8, "cost": 980, "evolves": ["dp-empire-unit", "dp-sovereign-unit"] }
+  "dp-devastator-unit": { "tier": 9, "stage": 8, "cost": 700, "evolves": ["dp-empire-unit", "dp-sovereign-unit"] }
+  "dp-vulcan-unit": { "tier": 9, "stage": 8, "cost": 680, "evolves": ["dp-empire-unit", "dp-sovereign-unit"] }
   "eclipse": { "tier": 9, "stage": 6, "cost": 370, "evolves": ["dp-daybreak-unit"] }
   "disrupt": { "tier": 9, "stage": 8, "cost": 1100, "evolves": ["dp-eradicate-unit", "dp-interdict-unit"] }
 
   "conquer": { "tier": 8, "stage": 7, "cost": 750, "evolves": ["dp-empire-unit", "dp-sovereign-unit"] }
   "sei": { "tier": 10, "stage": 6, "cost": 550, "evolves": ["omura"] }
 
-  "omura": { "tier": 11, "stage": 9, "cost": 2150, "evolves": ["dp-poseidon-unit"] }
+  "omura": { "tier": 11, "stage": 8, "cost": 1420, "evolves": ["dp-poseidon-unit"] }
 
   "dp-daybreak-unit": { "tier": 8, "stage": 9, "cost": 1400, "evolves": ["dp-midnight-unit"] }
 
