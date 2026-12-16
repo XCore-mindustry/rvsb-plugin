@@ -1123,9 +1123,9 @@ block.combustion-generator.health: 320
 block.mender.health: 120
 
 block.tungsten-wall.targetable: false
-block.tungsten-wall.health: 10000
+block.tungsten-wall.health: 50000
 block.tungsten-wall-large.targetable: false
-block.tungsten-wall-large.health: 10000
+block.tungsten-wall-large.health: 50000
 
 //generators consumption
 block.combustion-generator.itemDuration: 2400
