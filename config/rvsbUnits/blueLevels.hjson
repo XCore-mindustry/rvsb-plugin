@@ -5,7 +5,7 @@
 firstLevelExp: 65
 
 // Each next level needs this much more than the previous one (0.25 = +25%).
-growth: 0
+growth: 0.20
 
 // Highest level.
 maxLevel: 5
