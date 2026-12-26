@@ -1,13 +1,4 @@
-// Invisible 1x1 shield placed by the plugin on every `spawn` overlay of the map (red spawn points).
-// The block does not collide, has no power requirement and effectively infinite health: only
-// non-absorbable attacks (lasers) can damage it. The shield absorbs enemy projectiles and pushes
-// enemy units out; red units are on the shield's team and walk out of spawn freely.
-//
-// activation: shields are placed only after the balancer's HP reaches `hp`.
-//   metric  - spawner metric to read (sum / average / max / decaying); empty = any.
-//   spawner - optional spawner name; empty = highest value among matching spawners.
-//   delay   - seconds between the notification and the actual placement.
-//   enabled: false or hp <= 0 places the shields immediately on world load.
+// щит
 {
     enabled: true
     block: "dp-spawn-shield"
@@ -16,7 +7,7 @@
     // per-map radius; key = map file name (without .msav) or display name, case-insensitive
     mapRadius: {
         "nexus": 160
-        "archipelago": 180
+        "archipelago": 160
         "lab": 140
         "mineshaft": 140
     }
@@ -65,7 +56,7 @@
 
     activation: {
         enabled: true
-        hp: 7000
+        hp: 13000
         delay: 20
         metric: "decaying"
         spawner: ""
