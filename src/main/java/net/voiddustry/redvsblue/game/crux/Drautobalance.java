@@ -16,6 +16,6 @@ final class Drautobalance {
     }
 
     private static float clamp(float value) {
-        return Math.max(0f, Math.min(3f, value));
+        return Math.max(0f, Math.min(2f, value));
     }
 }
