@@ -64,7 +64,6 @@ global: {
             {type: "scepter", max: 2, effects: ["sapped"], effectSeconds: 999}
             {type: "dp-aractid-unit", max: 1, effects: ["electrified"], effectSeconds: 999}
             {type: "obviate"}
-            {type: "dp-rive-unit"}
           ]
         }
         {
@@ -74,7 +73,7 @@ global: {
           units: [
             {type: "vanquish", effects: ["overclock"], effectSeconds: 999}
             {type: "dp-aractid-unit", max: 3}
-            {type: "dp-rive-unit", count: 2}
+            {type: "dp-rive-unit", count: 1}
           ]
         }
         {
