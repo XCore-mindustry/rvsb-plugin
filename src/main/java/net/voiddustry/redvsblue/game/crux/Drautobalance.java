@@ -12,7 +12,7 @@ final class Drautobalance {
 
     static float afterDeath(float multiplier, float contribution, float total) {
         if (total <= 0f || contribution <= 0f) return clamp(multiplier);
-        return clamp(multiplier * (1f - 5f * contribution / total));
+        return clamp(multiplier * (1f - 3.5f * contribution / total));
     }
 
     private static float clamp(float value) {
