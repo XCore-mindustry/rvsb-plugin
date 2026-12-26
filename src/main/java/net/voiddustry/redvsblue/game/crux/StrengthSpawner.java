@@ -27,6 +27,7 @@ import mindustry.world.Block;
 import mindustry.world.Tile;
 import net.voiddustry.redvsblue.RedVsBluePlugin;
 import net.voiddustry.redvsblue.util.Utils;
+import net.voiddustry.redvsblue.evolution.Evolutions;
 
 //sloooooop
 public final class StrengthSpawner {
@@ -50,6 +51,12 @@ public final class StrengthSpawner {
     private static float clock, untilUpdate, untilCheck;
     private static int blueUnits, bluePlayers;
     private static float mapMultiplier = 1f;
+    /** Shared by all opted-in spawners; never fed back into their peak/flex state. */
+    private static float draMultiplier = 1f;
+    private static int draEligiblePlayers;
+    private static final ObjectSet<Unit> draEligibleUnits = new ObjectSet<>();
+    private static final ObjectFloatMap<Unit> draContributions = new ObjectFloatMap<>();
+    private static float draTotal;
     private static String mapKey = "";
     /** Red/blue pressure governor: only units spawned by this balancer count as red power. */
     private static boolean pressureEnabled = true;
@@ -75,6 +82,7 @@ public final class StrengthSpawner {
         if (hooked) return;
         hooked = true;
         Events.run(EventType.Trigger.update, StrengthSpawner::update);
+        Events.on(EventType.UnitDestroyEvent.class, event -> onDraDeath(event.unit));
     }
 
     /** (Re)reads spawns + unitWeights. Running spawners are rebuilt for the current map. */
@@ -147,6 +155,11 @@ public final class StrengthSpawner {
     public static void reset() {
         active.clear();
         spawnedUnits.clear();
+        draMultiplier = 1f;
+        draEligiblePlayers = 0;
+        draEligibleUnits.clear();
+        draContributions.clear();
+        draTotal = 0f;
         throttle = 1f;
         pressureRatio = 0f;
         pressureRed = 0f;
@@ -218,6 +231,11 @@ public final class StrengthSpawner {
         running = false;
         active.clear();
         spawnedUnits.clear();
+        draMultiplier = 1f;
+        draEligiblePlayers = 0;
+        draEligibleUnits.clear();
+        draContributions.clear();
+        draTotal = 0f;
         throttle = 1f;
         pressureRatio = 0f;
         pressureRed = 0f;
@@ -255,6 +273,8 @@ public final class StrengthSpawner {
     private static void update() {
         if (!running || active.isEmpty() || !RedVsBluePlugin.playing || !Utils.gameRun || Vars.state.isPaused()) return;
         float dt = Time.delta / 60f;
+        refreshDraSnapshot();
+        draMultiplier = Drautobalance.grow(draMultiplier, draEligiblePlayers, dt);
         clock += dt;
         untilUpdate -= dt;
         untilCheck -= dt;
@@ -271,6 +291,44 @@ public final class StrengthSpawner {
             refreshPressure();
             for (Spawner s : active) s.check();
         }
+    }
+
+    /** Snapshot before combat deaths: event units may already be dead and no longer player-controlled. */
+    private static void refreshDraSnapshot() {
+        draEligibleUnits.clear();
+        draContributions.clear();
+        draEligiblePlayers = 0;
+        draTotal = 0f;
+        for (Unit u : Groups.unit) {
+            if (u.team != Team.blue || u.dead || !u.isAdded() || Utils.isMissile(u)) continue;
+            float contribution = Math.max(0f, u.maxHealth) * Math.max(0f, weight(u.type));
+            draContributions.put(u, contribution);
+            draTotal += contribution;
+        }
+        Groups.player.each(p -> {
+            Unit u = p.unit();
+            if (p.team() != Team.blue || u == null || u.dead || !u.isAdded()
+                    || u.team != Team.blue || Utils.isMissile(u) || u.maxHealth <= 1000f) return;
+            var evolution = Evolutions.evolutions.get(u.type.name);
+            if (evolution == null || evolution.stage <= RedVsBluePlugin.stage - 3) return;
+            draEligiblePlayers++;
+            draEligibleUnits.add(u);
+        });
+    }
+
+    private static void onDraDeath(Unit unit) {
+        if (!running || !RedVsBluePlugin.playing || !Utils.gameRun) return;
+        boolean eligible = draEligibleUnits.remove(unit);
+        float contribution = draContributions.get(unit, 0f);
+        // Remove after using the pre-death total; repeated events cannot charge twice.
+        if (eligible && unit.team == Team.blue && unit.maxHealth > 1000f) {
+            var evolution = Evolutions.evolutions.get(unit.type.name);
+            if (evolution != null && evolution.stage > RedVsBluePlugin.stage - 3) {
+                draMultiplier = Drautobalance.afterDeath(draMultiplier, contribution, draTotal);
+            }
+        }
+        draContributions.remove(unit, 0f);
+        draTotal = Math.max(0f, draTotal - contribution);
     }
 
     private static void refreshStrength() {
@@ -311,6 +369,8 @@ public final class StrengthSpawner {
         b.append("map '").append(mapKey.isEmpty() ? "?" : mapKey).append('\'')
                 .append(" | stage ").append(RedVsBluePlugin.stage).append('/').append(RedVsBluePlugin.finalStage)
                 .append(" | blue ").append(blueUnits).append(" units / ").append(bluePlayers).append(" players")
+                .append(" | drautobalance ").append(trim(draMultiplier * 100f)).append("% / ")
+                .append(draEligiblePlayers).append(" eligible")
                 .append(" | t=").append(Math.round(clock)).append('s')
                 .append(" | suppression ").append(Math.round(stageSuppression.get(RedVsBluePlugin.stage, 0f) * 100f)).append('%');
         if (!running) b.append(" | stopped");
@@ -498,7 +558,7 @@ public final class StrengthSpawner {
                     tier == null ? 0f : tier.min,
                     tier == null ? 0f : tier.max,
                     tier == null ? 0 : Math.round(effectiveCooldown(s, tier)),
-                    s.value, spawns, units));
+                    s.score(), spawns, units));
         }
         return new View(mapKey, mapMultiplier, RedVsBluePlugin.stage, RedVsBluePlugin.finalStage,
                 running, blueUnits, bluePlayers, redPower, bluePower,
@@ -526,7 +586,7 @@ public final class StrengthSpawner {
             if (filter != null && s.metric != filter) continue;
             if (!name.isEmpty() && !s.name.equalsIgnoreCase(name)) continue;
             any = true;
-            max = Math.max(max, s.value);
+            max = Math.max(max, s.score());
         }
         return any ? max : 0f;
     }
@@ -551,8 +611,8 @@ public final class StrengthSpawner {
     private static void appendSpawner(StringBuilder b, Spawner s, int index, boolean allTiers) {
         b.append("\n#").append(index).append(' ').append(s.name)
                 .append(" [").append(metricName(s.metric)).append(']')
-                .append("  value ").append(num(s.value));
-        if (s.flex && Math.abs(s.target - s.value) > 0.5f) b.append(" -> ").append(num(s.target));
+                .append("  value ").append(num(s.score()));
+        if (s.flex && Math.abs(s.target * s.finalMultiplier() - s.score()) > 0.5f) b.append(" -> ").append(num(s.target * s.finalMultiplier()));
         if (s.peak) b.append("  peak");
         b.append('\n');
 
@@ -586,6 +646,7 @@ public final class StrengthSpawner {
 
     private static void appendFilters(StringBuilder b, Spawner s) {
         Seq<String> filters = new Seq<>();
+        if (s.drautobalance) filters.add("drautobalance " + trim(draMultiplier * 100f) + "%");
         if (s.playersOnly) filters.add("players only");
         if (s.currentHealth) filters.add("current hp + 30%");
         if (!s.weighted) filters.add("unweighted");
@@ -655,7 +716,7 @@ public final class StrengthSpawner {
         }
         Tier byValue = null;
         for (Tier tier : s.tiers) {
-            if (s.value >= tier.min && s.value < tier.max) {
+            if (s.score() >= tier.min && s.score() < tier.max) {
                 byValue = tier;
                 break;
             }
@@ -666,17 +727,17 @@ public final class StrengthSpawner {
                     .append('\n');
         } else {
             Tier lowest = s.tiers.peek();
-            if (s.value < lowest.min) {
+            if (s.score() < lowest.min) {
                 b.append("   value below lowest tier (starts at ").append(num(lowest.min)).append(")\n");
             } else {
-                b.append("   no matching tier for value ").append(num(s.value)).append('\n');
+                b.append("   no matching tier for value ").append(num(s.score())).append('\n');
             }
         }
     }
 
     private static Tier currentTier(Spawner s) {
         for (Tier tier : s.tiers) {
-            if (s.value >= tier.min && s.value < tier.max
+            if (s.score() >= tier.min && s.score() < tier.max
                     && RedVsBluePlugin.stage >= tier.minStage && RedVsBluePlugin.stage <= tier.maxStage) {
                 return tier;
             }
@@ -786,7 +847,7 @@ public final class StrengthSpawner {
     static final class Spawner {
         final String name;
         final Metric metric;
-        final boolean currentHealth, playersOnly, flex, waitForDeath, weighted, peak;
+        final boolean currentHealth, playersOnly, flex, waitForDeath, weighted, peak, drautobalance;
         final float multiplier, minUnitHp, maxUnitHp, decay, flexSeconds, grace, playerScaling;
         final int minStage, maxStage;
         final ObjectSet<UnitType> exclude = new ObjectSet<>(), include = new ObjectSet<>();
@@ -804,6 +865,7 @@ public final class StrengthSpawner {
             playersOnly = j.getBool("playersOnly", false);
             weighted = j.getBool("weighted", true);
             peak = j.getBool("peak", false);
+            drautobalance = j.getBool("drautobalance", false);
             flex = j.getBool("flex", false);
             flexSeconds = Math.max(1f, j.getFloat("flexSeconds", 300f));
             waitForDeath = j.getBool("waitForDeath", false);
@@ -899,6 +961,14 @@ public final class StrengthSpawner {
             if (flex) value = Mathf.approach(value, target, flexRate * dt);
         }
 
+        float finalMultiplier() {
+            return drautobalance ? draMultiplier : 1f;
+        }
+
+        float score() {
+            return value * finalMultiplier();
+        }
+
         void check() {
             int stage = RedVsBluePlugin.stage;
             if (clock < grace || stage < minStage || stage > maxStage) return;
@@ -913,7 +983,7 @@ public final class StrengthSpawner {
 
             Tier tier = null;
             for (Tier t : tiers) {
-                if (value >= t.min && value < t.max && stage >= t.minStage && stage <= t.maxStage) {
+                if (score() >= t.min && score() < t.max && stage >= t.minStage && stage <= t.maxStage) {
                     tier = t;
                     break;
                 }

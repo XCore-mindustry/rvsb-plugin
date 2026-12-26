@@ -42,6 +42,7 @@ maps are matched by filename.
 | `metric` | `sum` | one of the four below |
 | `hp` | `max` | `max` = maxHealth, `currentPlus30` = health + 30 % of maxHealth |
 | `weighted` | `true` | apply `unitWeights.hjson` |
+| `drautobalance` | `false` | смерть |
 | `peak` | false | the value never goes down: it keeps the highest reading since the map started |
 | `decay` | 0.75 | factor for `decaying` |
 | `multiplier` | 1 | strength multiplier |
@@ -88,3 +89,7 @@ The highest tier with `min ≤ value < max` (and a The file name is matched agai
 | `extraPerBlueUnit` | adds ⌊random(k × blue unit count)⌋ more |
 | `effects` | `["boss", {"name": "overclock", "seconds": 10}]`. Default duration is permanent (or `effectSeconds`) |
 | `shield`, `health`, `flag` | set on the spawned unit |
+
+### drautobalance
+
+дичайший костыль

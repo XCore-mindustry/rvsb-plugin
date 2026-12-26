@@ -31,6 +31,10 @@ global: {
       // Shown in logs and in the "crux-spawns" console command. Not unique.
       name: top-heavy
 
+      // Optional: apply the one shared dynamic score multiplier LAST.
+      // Defaults false. Starts 100%, clamps 0..300%; see SPAWNS.md.
+      drautobalance: false
+
       // How the blue strength value is calculated:
       //   sum          - total weighted HP of counted blue units
       //   average      - total / number of counted units

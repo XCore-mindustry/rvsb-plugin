@@ -145,3 +145,18 @@ tasks.register('deploy', Jar){
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
 }
+// No test framework dependency needed for the dynamic-balancer regression checks.
+tasks.register('drautobalanceTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath + configurations.compileClasspath
+    mainClass = 'net.voiddustry.redvsblue.game.crux.DrautobalanceTest'
+}
+check.dependsOn drautobalanceTest
+
+// The regression runner also checks score integration against the game's API.
+sourceSets.test.compileClasspath += configurations.compileClasspath
+sourceSets.test.runtimeClasspath += configurations.compileClasspath
+test {
+    // Tests above run through the explicit JavaExec runner, not a JUnit engine.
+    failOnNoDiscoveredTests = false
+}

@@ -26,6 +26,9 @@ spawners: [
     // Never count these unit types.
     exclude: ["merui"]
 
+    // Opt in to the SAME global dynamic multiplier as every other enabled spawner.
+    drautobalance: false
+
     // Optional peak/flex/playerScaling/graceSeconds/waitForDeath/multiplier
     // are supported here exactly like in the global file.
 
