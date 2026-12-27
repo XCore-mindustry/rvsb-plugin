@@ -169,6 +169,7 @@ global: {
       weighted: true
       flex: true
       flexSeconds: 120
+      drautobalance: true
       playerScaling: 0.3
       minUnitHp: 600
       maxUnitHp: 60000
