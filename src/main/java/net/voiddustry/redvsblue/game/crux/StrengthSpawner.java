@@ -134,7 +134,7 @@ public final class StrengthSpawner {
                     Jval pressure = config.get("pressure");
                     pressureEnabled = pressure.getBool("enabled", true);
                     pressureHigh = Math.max(1.01f, pressure.getFloat("high", 1.9f));
-                    pressureLow = Mathf.clamp(pressure.getFloat("low", 1.35f), 1f, Math.max(1f, pressureHigh - 0.01f));
+                    pressureLow = Mathf.clamp(pressure.getFloat("low", 1.35f), 1f, Math.max(0.1f, pressureHigh - 0.01f));
                     pressureMax = Math.max(1f, pressure.getFloat("maxThrottle", 2f));
                     pressureMin = Mathf.clamp(pressure.getFloat("minThrottle", 0.6f), 0.05f, 1f);
                     pressureBoost = Mathf.clamp(pressure.getFloat("boostBelow", 0.7f), 0.01f, pressureLow);

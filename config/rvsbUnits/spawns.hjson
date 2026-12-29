@@ -1,15 +1,18 @@
 updateSeconds: 30
+
+//this does almost nothing btw
 pressure: {
   enabled: true
-  high: 1.8
-  low: 1.35
-  maxThrottle: 2.0
+  high: 1.3
+  low: 0.7
+  maxThrottle: 3.0
   minThrottle: 0.4
   boostBelow: 0.3333
   boostAbove: 0.45
   triggerSeconds: 5
   releaseSeconds: 8
 }
+
 global: {
   spawners: [
     {
