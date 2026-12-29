@@ -39,7 +39,7 @@
         toColor: bf92f9ff
         hitLarge: true
         serrations: 3
-        damage: 38
+        damage: 36
         length: 120
         hitSound: shootArc
         hitSoundVolume: 0.5
