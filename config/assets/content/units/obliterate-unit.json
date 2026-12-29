@@ -2,16 +2,15 @@
 type: "flying", name: "Obliterate"
 credit: "alphy", flying: true, lowAltitude: true, omniMovement: true, faceTarget: true
 circleTarget: false, speed: 0.55, accel: 0.04, drag: 0.04, rotateSpeed: 1.6
-health: 42000, armor: 20, hitSize: 66, aimDst: 33, softShadowScl: 0.5, range: 230, itemCapacity: 400, buildSpeed: 0.01
+health: 46000, armor: 20, hitSize: 66, aimDst: 33, softShadowScl: 0.575, range: 230, itemCapacity: 400, buildSpeed: 0.01
 canAttack: true, targetAir: true, targetGround: true, playerControllable: true
 logicControllable: true, useUnitCap: true, coreUnitDock: false
-outlines: false, outlineColor: "565666", drawCell: true, clipSize: 720
+outlines: false, outlineColor: "565666", drawBody: false, drawCell: false, clipSize: 720
 engineSize: 0, engineColor: "ffd37f", engineColorInner: "ffffff"
 engines: [
-    { x: 11, y: -41.5, radius: 3.8, rotation: 270 }
-    { x: -11, y: -41.5, radius: 3.8, rotation: 270 }
-    { x: 31, y: -35.5, radius: 4, rotation: 270 }
-    { x: -31, y: -35.5, radius: 4, rotation: 270 }
+    { x: 0, y: -27, radius: 6.5, rotation: 270 }
+    { x: 22.6, y: -41.4, radius: 4.5, rotation: 270 }
+    { x: -22.6, y: -41.4, radius: 4.5, rotation: 270 }
 ]
 trailLength: 16, trailScl: 3.2
 moveSound: "loopThruster", moveSoundVolume: 0.8, moveSoundPitchMin: 0.45, moveSoundPitchMax: 0.7
@@ -43,8 +42,9 @@ abilities: [
     }
 ]
 parts: [
-    // body heat: no idle glow; hull accents only flare when the cannons fire
-    { type: "RegionPart", suffix: "", drawRegion: false, outline: false, heatColor: "ffd37f", heatLayerOffset: 0.0005, heatProgress: { type: "heat", op: "mul", amount: 0.8 } }
+    // body + cell drawn 15% bigger (1.15x) via JSON RegionParts; hull accents flare when the cannons fire
+    { type: "RegionPart", suffix: "", drawRegion: true, outline: false, layer: 90, xScl: 1.15, yScl: 1.15, heatColor: "ffd37f", heatLayerOffset: 0.0005, heatProgress: { type: "heat", op: "mul", amount: 0.8 } }
+    { type: "RegionPart", name: "dp-obliterate-unit-cell", drawRegion: true, outline: false, layer: 90.0002, xScl: 1.15, yScl: 1.15, color: "ffd37f", progress: 1 }
 
     // ===== halo: compact, stays inside the wing holes (radius <= 25), only the spikes reach past =====
     { type: "ShapePart", circle: true, hollow: true, x: 0, y: -6, radius: 24, stroke: 1.6, color: "ffd37f", layer: 117, progress: 1 }
@@ -116,12 +116,27 @@ weapons: [
             shootEffect: {
                 type: "MultiEffect"
                 effects: [
-                    "shootTitan"
-                    { type: "ParticleEffect", lifetime: 26, region: "circle-shadow", particles: 1, length: 0, sizeFrom: 22, sizeTo: 0, interp: "pow2Out", colorFrom: "ffffffcc", colorTo: "ffd37f00", lightOpacity: 0.9 }
-                    { type: "ParticleEffect", lifetime: 34, region: "circle-shadow", particles: 1, length: 0, sizeFrom: 10, sizeTo: 34, interp: "pow2Out", colorFrom: "ffd37f88", colorTo: "ffd37f00" }
+                    // cavity laser stretching from the bottom of the front hole (y=-20.5, offsetX=-51.5 from shootY=31) up to the tip (y=+33)
+                    { type: "ParticleEffect", lifetime: 18, particles: 1, cone: 0, randLength: false, offsetX: -51.5, baseLength: 0.01, length: 0, line: true, cap: true, strokeFrom: 6.5, strokeTo: 0, lenFrom: 6, lenTo: 53.5, interp: "pow3Out", colorFrom: "ffd37fbb", colorTo: "d4816b00", layer: 110 }
+                    { type: "ParticleEffect", lifetime: 16, particles: 1, cone: 0, randLength: false, offsetX: -51.5, baseLength: 0.01, length: 0, line: true, cap: true, strokeFrom: 3.4, strokeTo: 0, lenFrom: 10, lenTo: 53.5, interp: "pow2Out", colorFrom: "ffffff", colorTo: "ffd37f00", layer: 117 }
+                    { type: "ParticleEffect", lifetime: 12, particles: 1, cone: 0, randLength: false, offsetX: -51.5, baseLength: 0.01, length: 0, line: true, cap: true, strokeFrom: 1.5, strokeTo: 0, lenFrom: 16, lenTo: 53.5, interp: "pow2Out", colorFrom: "ffffff", colorTo: "ffe39a00", layer: 117.01 }
+                    // ignition flash at the bottom of the front hole
+                    { type: "ParticleEffect", lifetime: 16, region: "circle-shadow", particles: 1, offsetX: -51.5, length: 0, sizeFrom: 9, sizeTo: 0, interp: "pow2Out", colorFrom: "ffffffcc", colorTo: "ffd37f00", layer: 117 }
+                    // distinct directional muzzle shock + plasma streaks
+                    { type: "WaveEffect", lifetime: 18, sizeFrom: 2, sizeTo: 24, strokeFrom: 3.5, strokeTo: 0, interp: "pow2Out", colorFrom: "ffffff", colorTo: "ffd37f", layer: 110.01 }
+                    { type: "ParticleEffect", lifetime: 24, region: "circle-shadow", particles: 1, length: 0, sizeFrom: 20, sizeTo: 0, interp: "pow2Out", colorFrom: "ffffffdd", colorTo: "ffd37f00", lightOpacity: 0.9 }
+                    { type: "ParticleEffect", lifetime: 32, region: "circle-shadow", particles: 1, length: 0, sizeFrom: 10, sizeTo: 36, interp: "pow2Out", colorFrom: "ffd37f99", colorTo: "d4816b00" }
+                    { type: "ParticleEffect", lifetime: 18, particles: 10, cone: 18, length: 42, line: true, strokeFrom: 2.2, strokeTo: 0, lenFrom: 12, lenTo: 2, interp: "pow3Out", colorFrom: "ffffff", colorTo: "ffd37f00" }
+                    { type: "ParticleEffect", lifetime: 22, particles: 8, cone: 24, length: 30, sizeFrom: 2.2, sizeTo: 0, interp: "pow2Out", colorFrom: "ffe39a", colorTo: "d4816b00" }
                 ]
             }
-            smokeEffect: "shootSmokeTitan"
+            smokeEffect: {
+                type: "MultiEffect"
+                effects: [
+                    { type: "ParticleEffect", lifetime: 34, particles: 8, cone: 22, length: 28, sizeFrom: 5, sizeTo: 0, interp: "pow2Out", colorFrom: "6e7080aa", colorTo: "2d2f3900" }
+                    { type: "ParticleEffect", lifetime: 28, particles: 5, cone: 28, length: 22, sizeFrom: 2.4, sizeTo: 0, interp: "pow2Out", colorFrom: "ffd37f99", colorTo: "d4816b00" }
+                ]
+            }
             hitSound: "none"
             // stage 1 (102 ticks): a black hole opens and grows, eating light and debris.
             // Bloom covers layers 99.98..110.02: everything glowing sits at <=110.01, the black disc sits above (110.03) so it stays black; the main ring is repeated above it (110.04) with an inward falloff.
@@ -235,25 +250,25 @@ weapons: [
     // ===== mouth: 3 big homing plasma orbs, 0.67 s apart, 6.8 s cooldown; glow only.
     //       Each orb leaves fire + a lingering glow pool (3 s) that pulses damage and applies Evaporating. =====
     {
-        name: "obliterate-maw", x: 0, y: 6, shootY: 18, mirror: false, top: false, rotate: false
-        shootCone: 12, reload: 408, inaccuracy: 2, recoil: 0, shake: 7, cooldownTime: 180
+        name: "obliterate-maw", x: 0, y: 12, shootY: 24, mirror: false, top: false, rotate: false
+        shootCone: 12, reload: 408, inaccuracy: 2, recoil: 0, shake: 7, cooldownTime: 380
         shoot: { shots: 3, shotDelay: 40, firstShotDelay: 36 }
         shootSound: "dp-obliterate-maw-blast", shootSoundVolume: 1.4, soundPitchMin: 0.97, soundPitchMax: 1.03
         parts: [
             // charge-up: bright true radial gradient glow (additive), grows with charge, stays full through the burst
-            // (heat >= 0.6 counts as full: shots are 40 ticks apart, cooldown 180), holds ~1.2 s after the last shot, then fades ~1.8 s
-            { type: "RegionPart", name: "dp-obliterate-maw-glow", outline: false, blending: "additive", layer: 117, x: 0, y: 18, xScl: 0, yScl: 0, growX: 1, growY: 1, growProgress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0, end: 0.6 } }, progress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0, end: 0.6 } }, color: "ffffff00", colorTo: "ffffffbf" }
-            { type: "RegionPart", name: "dp-obliterate-maw-glow", outline: false, blending: "additive", layer: 117.01, x: 0, y: 18, xScl: 0, yScl: 0, growX: 0.55, growY: 0.55, growProgress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0, end: 0.6 } }, progress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0, end: 0.6 } }, color: "ffffff00", colorTo: "ffffffbf" }
-            { type: "RegionPart", name: "dp-obliterate-maw-glow-core", outline: false, blending: "additive", layer: 117.02, x: 0, y: 18, xScl: 0, yScl: 0, growX: 1, growY: 1, growProgress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0, end: 0.6 } }, progress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0, end: 0.6 } }, color: "ffffff00", colorTo: "ffffffbf" }
-            // heat: smooth gradient from the inner surface of the mouth (white on the surface -> yellow -> orange -> metal),
-            // baked colour sprites drawn with normal blending just above the hull; white cools first, then yellow, then orange
-            { type: "RegionPart", name: "dp-obliterate-maw-hg1", outline: false, layer: 90.0013, x: 0, y: -6, color: "ffffff00", colorTo: "ffffff", progress: "heat" }
-            { type: "RegionPart", name: "dp-obliterate-maw-hg2", outline: false, layer: 90.0014, x: 0, y: -6, color: "ffffff00", colorTo: "ffffff", progress: { type: "heat", op: "curve", interp: "pow2In" } }
-            { type: "RegionPart", name: "dp-obliterate-maw-hg3", outline: false, layer: 90.0015, x: 0, y: -6, color: "ffffff00", colorTo: "ffffff", progress: { type: "heat", op: "curve", interp: "pow3In" } }
+            // (heat >= 0.81 holds ~1.2 s after the last shot at cooldownTime 380, then fades ~1.8 s to 0.52)
+            { type: "RegionPart", name: "dp-obliterate-maw-glow", outline: false, blending: "additive", layer: 117, x: 0, y: 24, xScl: 0, yScl: 0, growX: 1, growY: 1, growProgress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0.52, end: 0.81 } }, progress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0.52, end: 0.81 } }, color: "ffffff00", colorTo: "ffffffbf" }
+            { type: "RegionPart", name: "dp-obliterate-maw-glow", outline: false, blending: "additive", layer: 117.01, x: 0, y: 24, xScl: 0, yScl: 0, growX: 0.55, growY: 0.55, growProgress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0.52, end: 0.81 } }, progress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0.52, end: 0.81 } }, color: "ffffff00", colorTo: "ffffffbf" }
+            { type: "RegionPart", name: "dp-obliterate-maw-glow-core", outline: false, blending: "additive", layer: 117.02, x: 0, y: 24, xScl: 0, yScl: 0, growX: 1, growY: 1, growProgress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0.52, end: 0.81 } }, progress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0.52, end: 0.81 } }, color: "ffffff00", colorTo: "ffffffbf" }
+            // heat: additive white grayscale masks tinted orange -> yellow -> white; white cools first, then yellow, then orange
+            { type: "RegionPart", name: "dp-obliterate-maw-hg1", outline: false, blending: "additive", layer: 90.0013, x: 0, y: -12, xScl: 1.15, yScl: 1.15, color: "ffa66400", colorTo: "ffa664", progress: { type: "charge", op: "add", other: { type: "heat", op: "compress", start: 0, end: 0.45 } } }
+            { type: "RegionPart", name: "dp-obliterate-maw-hg2", outline: false, blending: "additive", layer: 90.0014, x: 0, y: -12, xScl: 1.15, yScl: 1.15, color: "ffd37f00", colorTo: "ffd37f", progress: { type: "charge", op: "add", other: { type: "heat", op: "curve", interp: "pow2In" } } }
+            { type: "RegionPart", name: "dp-obliterate-maw-hg3", outline: false, blending: "additive", layer: 90.0015, x: 0, y: -12, xScl: 1.15, yScl: 1.15, color: "ffffff00", colorTo: "ffffff", progress: { type: "heat", op: "curve", interp: "pow3In" } }
         ]
         bullet: {
             type: "BasicBulletType", sprite: "circle-bullet", width: 30, height: 30, shrinkY: 0, drawSize: 140
             speed: 4.4, lifetime: 48, damage: 624, splashDamage: 546, splashDamageRadius: 44
+            status: "dp-evaporating", statusDuration: 270
             homingPower: 0.07, homingRange: 90, despawnHit: true
             backColor: "d4816b", frontColor: "ffffff", hitColor: "ffd37f", lightColor: "ffd37f", lightRadius: 70, lightOpacity: 1
             trailColor: "ffd37f", trailLength: 18, trailWidth: 7
@@ -267,7 +282,7 @@ weapons: [
             // normal look = bloomed glow ball + tail (bullet layer); an above-hole layer (110.04+: gradient glow, core, tail particles, impact)
             // keeps it visible over black holes. The fire and glow pool it leaves stay below the holes.
             // fire on the ground (createIncend) + enemy buildings in the splash catch fire
-            incendAmount: 5, incendSpread: 22, incendChance: 1, makeFire: true
+            incendAmount: 10, incendSpread: 28, incendChance: 1, makeFire: true
             parts: [
                 // bloomed glow ball (bloom = layers 100-110.02; the unit sits at 90 so it is drawn over the hull)
                 { type: "ShapePart", circle: true, radius: 26, color: "ffd37f14", layer: 109.9, progress: 1 }
@@ -314,28 +329,26 @@ weapons: [
                 ]
             }
             despawnEffect: "none"
-            // lingering glow pool: invisible stationary carrier, pulses an instant splash every 15 ticks for 3 s
+            // lingering glow pool: invisible stationary carrier, pulses an instant splash every 15 ticks for 18.6 s (+520%)
             fragBullets: 1, fragSpread: 0, fragRandomSpread: 0, fragVelocityMin: 1, fragVelocityMax: 1
             fragBullet: {
-                type: "BulletType", speed: 0, lifetime: 180, damage: 0, keepVelocity: false, drawSize: 90
+                type: "BulletType", speed: 0, lifetime: 1116, damage: 0, keepVelocity: false, drawSize: 90
                 collides: false, collidesTiles: false, hittable: false, absorbable: false, reflectable: false
                 pierce: true, pierceBuilding: true, pierceCap: -1
                 despawnHit: false, hitEffect: "none", despawnEffect: "none", hitSound: "none", lightRadius: 0
                 parts: [
-                    { type: "ShapePart", circle: true, radius: 34, radiusTo: 26, color: "ffd37f22", colorTo: "ffd37f00", layer: 109.5, progress: "life" }
-                    { type: "ShapePart", circle: true, radius: 25, radiusTo: 18, color: "ffd37f33", colorTo: "ffd37f00", layer: 109.51, progress: "life" }
-                    { type: "ShapePart", circle: true, radius: 16, radiusTo: 10, color: "ffe39a44", colorTo: "ffe39a00", layer: 109.52, progress: "life" }
-                    {
-                        type: "ShapePart", circle: true, radius: 8, radiusTo: 11, color: "ffffff55", colorTo: "ffffff00", layer: 109.53
-                        progress: { type: "life", ops: [ { op: "sin", scl: 5, mag: 0.12 } ] }
-                    }
+                    { type: "ShapePart", circle: true, radius: 34, radiusTo: 26, color: "ffd37f18", colorTo: "ffd37f00", layer: 109.5, progress: "life" }
+                    { type: "ShapePart", circle: true, radius: 25, radiusTo: 18, color: "ffd37f24", colorTo: "ffd37f00", layer: 109.51, progress: "life" }
+                    { type: "ShapePart", circle: true, radius: 16, radiusTo: 10, color: "ffe39a2e", colorTo: "ffe39a00", layer: 109.52, progress: "life" }
+                    { type: "ShapePart", circle: true, radius: 8, radiusTo: 5, color: "ffe39a1a", colorTo: "ffe39a00", layer: 109.53, progress: { type: "life", op: "curve", interp: "pow2Out" } }
                 ]
                 bulletInterval: 15, intervalBullets: 1, intervalRandomSpread: 0
                 intervalBullet: {
                     type: "BulletType", speed: 0, lifetime: 1, damage: 0, keepVelocity: false
                     collides: false, collidesTiles: false, hittable: false, absorbable: false, reflectable: false
                     pierce: true, pierceBuilding: true, pierceCap: -1
-                    despawnHit: true, splashDamage: 26, splashDamageRadius: 34, splashDamagePierce: true, status: "dp-evaporating", statusDuration: 270
+                    makeFire: true, incendAmount: 2, incendSpread: 26, incendChance: 0.65
+                    despawnHit: true, splashDamage: 26, splashDamageRadius: 34, splashDamagePierce: true, status: "dp-evaporating", statusDuration: 90
                     hitEffect: "none", despawnEffect: "none", hitSound: "none", lightRadius: 0
                 }
             }
