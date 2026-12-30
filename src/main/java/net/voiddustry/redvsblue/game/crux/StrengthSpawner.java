@@ -303,21 +303,16 @@ public final class StrengthSpawner {
         draEligiblePlayers = 0;
         draTotal = 0f;
         draUnitRatio = 0f;
-        float cruxPower = 0f;
         float bluePower = 0f;
         for (Unit u : Groups.unit) {
-            if (u.dead || !u.isAdded() || Utils.isMissile(u)) continue;
+            if (u.team != Team.blue || u.dead || !u.isAdded() || Utils.isMissile(u)) continue;
             float w = Math.max(0f, weight(u.type));
-            if (u.team == Team.blue) {
-                float contribution = Math.max(0f, u.maxHealth) * w;
-                draContributions.put(u, contribution);
-                draTotal += contribution;
-                bluePower += Math.max(0f, u.health) * w;
-            } else if (u.team == Team.crux) {
-                cruxPower += Math.max(0f, u.health) * w;
-            }
+            float contribution = Math.max(0f, u.maxHealth) * w;
+            draContributions.put(u, contribution);
+            draTotal += contribution;
+            bluePower += Math.max(0f, u.health) * w;
         }
-        draUnitRatio = Drautobalance.ratio(cruxPower, bluePower);
+        draUnitRatio = Drautobalance.ratio(computeRedPower(), bluePower);
         Groups.player.each(p -> {
             Unit u = p.unit();
             if (p.team() != Team.blue || u == null || u.dead || !u.isAdded()
