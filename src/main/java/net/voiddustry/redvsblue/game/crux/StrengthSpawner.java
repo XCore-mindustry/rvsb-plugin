@@ -57,6 +57,7 @@ public final class StrengthSpawner {
     private static final ObjectSet<Unit> draEligibleUnits = new ObjectSet<>();
     private static final ObjectFloatMap<Unit> draContributions = new ObjectFloatMap<>();
     private static float draTotal;
+    private static float draUnitRatio;
     private static String mapKey = "";
     /** Red/blue pressure governor: only units spawned by this balancer count as red power. */
     private static boolean pressureEnabled = true;
@@ -160,6 +161,7 @@ public final class StrengthSpawner {
         draEligibleUnits.clear();
         draContributions.clear();
         draTotal = 0f;
+        draUnitRatio = 0f;
         throttle = 1f;
         pressureRatio = 0f;
         pressureRed = 0f;
@@ -236,6 +238,7 @@ public final class StrengthSpawner {
         draEligibleUnits.clear();
         draContributions.clear();
         draTotal = 0f;
+        draUnitRatio = 0f;
         throttle = 1f;
         pressureRatio = 0f;
         pressureRed = 0f;
@@ -299,12 +302,22 @@ public final class StrengthSpawner {
         draContributions.clear();
         draEligiblePlayers = 0;
         draTotal = 0f;
+        draUnitRatio = 0f;
+        float cruxPower = 0f;
+        float bluePower = 0f;
         for (Unit u : Groups.unit) {
-            if (u.team != Team.blue || u.dead || !u.isAdded() || Utils.isMissile(u)) continue;
-            float contribution = Math.max(0f, u.maxHealth) * Math.max(0f, weight(u.type));
-            draContributions.put(u, contribution);
-            draTotal += contribution;
+            if (u.dead || !u.isAdded() || Utils.isMissile(u)) continue;
+            float w = Math.max(0f, weight(u.type));
+            if (u.team == Team.blue) {
+                float contribution = Math.max(0f, u.maxHealth) * w;
+                draContributions.put(u, contribution);
+                draTotal += contribution;
+                bluePower += Math.max(0f, u.health) * w;
+            } else if (u.team == Team.crux) {
+                cruxPower += Math.max(0f, u.health) * w;
+            }
         }
+        draUnitRatio = Drautobalance.ratio(cruxPower, bluePower);
         Groups.player.each(p -> {
             Unit u = p.unit();
             if (p.team() != Team.blue || u == null || u.dead || !u.isAdded()
@@ -354,6 +367,10 @@ public final class StrengthSpawner {
         return 1f / (1f - stageSuppression.get(RedVsBluePlugin.stage, 0f));
     }
 
+    private static float effectiveDraMultiplier() {
+        return Drautobalance.effective(draMultiplier, draUnitRatio);
+    }
+
     static float weight(UnitType type) {
         return weights.get(type, defaultWeight);
     }
@@ -369,7 +386,9 @@ public final class StrengthSpawner {
         b.append("map '").append(mapKey.isEmpty() ? "?" : mapKey).append('\'')
                 .append(" | stage ").append(RedVsBluePlugin.stage).append('/').append(RedVsBluePlugin.finalStage)
                 .append(" | blue ").append(blueUnits).append(" units / ").append(bluePlayers).append(" players")
-                .append(" | drautobalance ").append(trim(draMultiplier * 100f)).append("% / ")
+                .append(" | drautobalance ").append(trim(effectiveDraMultiplier() * 100f))
+                .append("% (base ").append(trim(draMultiplier * 100f))
+                .append("%, ratio ").append(trim(draUnitRatio)).append(") / ")
                 .append(draEligiblePlayers).append(" eligible")
                 .append(" | t=").append(Math.round(clock)).append('s')
                 .append(" | suppression ").append(Math.round(stageSuppression.get(RedVsBluePlugin.stage, 0f) * 100f)).append('%');
@@ -646,7 +665,7 @@ public final class StrengthSpawner {
 
     private static void appendFilters(StringBuilder b, Spawner s) {
         Seq<String> filters = new Seq<>();
-        if (s.drautobalance) filters.add("drautobalance " + trim(draMultiplier * 100f) + "%");
+        if (s.drautobalance) filters.add("drautobalance " + trim(effectiveDraMultiplier() * 100f) + "%");
         if (s.playersOnly) filters.add("players only");
         if (s.currentHealth) filters.add("current hp + 30%");
         if (!s.weighted) filters.add("unweighted");
@@ -962,7 +981,7 @@ public final class StrengthSpawner {
         }
 
         float finalMultiplier() {
-            return drautobalance ? draMultiplier : 1f;
+            return drautobalance ? effectiveDraMultiplier() : 1f;
         }
 
         float score() {

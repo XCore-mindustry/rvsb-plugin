@@ -13,6 +13,16 @@ final class Drautobalance {
         return clamp(multiplier * (1f - 4.5f * contribution / total));
     }
 
+    static float ratio(float cruxPower, float bluePower) {
+        if (bluePower <= 0.01f) return cruxPower > 0.01f ? 999f : 0f;
+        return Math.max(0f, cruxPower) / bluePower;
+    }
+
+    static float effective(float multiplier, float ratio) {
+        if (Float.isNaN(ratio) || ratio <= 0f) return Math.max(0f, multiplier);
+        return Math.max(0f, multiplier - ratio);
+    }
+
     private static float clamp(float value) {
         return Math.max(0f, Math.min(2f, value));
     }

@@ -29,6 +29,12 @@ public final class DrautobalanceTest {
         float firstDeath = Drautobalance.afterDeath(2f, 1000f, 10000f);
         equal(1f * (1f - 5f * 1000f / 9000f),
                 Drautobalance.afterDeath(firstDeath, 1000f, 9000f), "sequential deaths");
+        equal(0f, Drautobalance.ratio(0f, 0f), "zero crux and zero blue ratio");
+        equal(999f, Drautobalance.ratio(100f, 0f), "crux with zero blue ratio");
+        equal(0.5f, Drautobalance.ratio(500f, 1000f), "crux/blue weighted hp ratio");
+        equal(1.5f, Drautobalance.effective(2f, 0.5f), "effective subtracts ratio");
+        equal(0f, Drautobalance.effective(1f, 1.5f), "effective clamps at zero");
+        equal(1.5f, Drautobalance.effective(1.5f, -0.25f), "negative ratio ignored");
         scoreIntegration();
         System.out.println("Drautobalance: " + checks + " checks passed");
     }
@@ -36,7 +42,10 @@ public final class DrautobalanceTest {
     private static void scoreIntegration() throws Exception {
         var shared = StrengthSpawner.class.getDeclaredField("draMultiplier");
         shared.setAccessible(true);
+        var ratioField = StrengthSpawner.class.getDeclaredField("draUnitRatio");
+        ratioField.setAccessible(true);
         float previous = shared.getFloat(null);
+        float previousRatio = ratioField.getFloat(null);
         try {
             var enabled = new StrengthSpawner.Spawner(arc.util.serialization.Jval.read(
                     "{drautobalance: true, peak: true, flex: true, tiers: []}"), 1f, "test");
@@ -48,6 +57,7 @@ public final class DrautobalanceTest {
             enabled.target = 200f;
             second.value = 50f;
             disabled.value = 100f;
+            ratioField.setFloat(null, 0f);
             for (float multiplier : new float[]{0f, 1f, 2f, 3f}) {
                 shared.setFloat(null, multiplier);
                 equal(100f * multiplier, enabled.score(), "final enabled score");
@@ -56,8 +66,16 @@ public final class DrautobalanceTest {
                 equal(100f, enabled.value, "dynamic M does not overwrite flex value");
                 equal(200f, enabled.target, "dynamic M does not overwrite peak target");
             }
+            shared.setFloat(null, 1.5f);
+            ratioField.setFloat(null, 0.5f);
+            equal(100f, enabled.score(), "score subtracts crux/blue ratio from draMultiplier");
+            equal(50f, second.score(), "second spawner uses same effective multiplier");
+            equal(100f, disabled.score(), "disabled spawner unaffected by ratio");
+            ratioField.setFloat(null, 2f);
+            equal(0f, enabled.score(), "effective multiplier clamps at zero");
         } finally {
             shared.setFloat(null, previous);
+            ratioField.setFloat(null, previousRatio);
         }
     }
 
