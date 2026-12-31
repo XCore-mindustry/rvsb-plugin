@@ -5,7 +5,7 @@ final class Drautobalance {
 
     static float grow(float multiplier, int eligiblePlayers, float seconds) {
         return clamp(multiplier + (eligiblePlayers <= 0 ? 0f
-               : (float) Math.sqrt(eligiblePlayers) * Math.max(0f, seconds) * 1.7f / 1000f));
+               : (float) Math.sqrt(eligiblePlayers) * Math.max(0f, seconds) * 2.5f / 1000f));
     }
 
     static float afterDeath(float multiplier, float contribution, float total) {
@@ -24,6 +24,6 @@ final class Drautobalance {
     }
 
     private static float clamp(float value) {
-        return Math.max(0f, Math.min(2f, value));
+        return Math.max(0f, Math.min(1.7f, value));
     }
 }
