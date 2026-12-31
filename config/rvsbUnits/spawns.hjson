@@ -133,33 +133,13 @@ global: {
         }
         {
           min: 92173
-          max: 110000
+          max: 999999
           cooldown: 150
           units: [
             {type: "dp-regent-unit", max: 4, count: 2}
             {type: "dp-vulcan-unit", max: 4, effects: ["overclock"], effectSeconds: 999}
             {type: "dp-annihilate-unit"}
             {type: "corvus", max: 2, effects: ["overclock"], effectSeconds: 999}
-          ]
-        }
-        {
-          min: 110000
-          max: 132000
-          cooldown: 165
-          units: [
-            {type: "dp-regent-unit", max: 4, count: 2, effects: ["fast", "shielded", "boss"], effectSeconds: 999}
-            {type: "dp-vulcan-unit", max: 4, count: 2, effects: ["shielded"], effectSeconds: 999}
-            {type: "dp-annihilate-unit", effects: ["overclock"], effectSeconds: 999}
-          ]
-        }
-        {
-          min: 132000
-          cooldown: 180
-          units: [
-            {type: "conquer", max: 2, effects: ["fast", "shielded", "boss"], effectSeconds: 999}
-            {type: "dp-regent-unit", max: 6, count: 3, effects: ["fast", "shielded", "boss"], effectSeconds: 999}
-            {type: "dp-vulcan-unit", max: 6, count: 2, effects: ["shielded"], effectSeconds: 999}
-            {type: "corvus", max: 3, effects: ["overclock", "shielded"], effectSeconds: 999}
           ]
         }
       ]
@@ -280,22 +260,12 @@ global: {
         }
         {
           min: 110000
-          max: 132000
+          max: 9999999
           cooldown: 90
           units: [
             {type: "dp-vulcan-unit", effects: ["overclock"], effectSeconds: 999, max: 3}
-            {type: "dp-regent-unit", count: 2, effects: ["fast", "shielded", "boss"], effectSeconds: 999, max: 2}
+            {type: "dp-regent-unit", count: 2, effects: ["fast", "boss"], effectSeconds: 999, max: 2}
             {type: "collaris", effects: ["overclock"], effectSeconds: 999, max: 1}
-          ]
-        }
-        {
-          min: 132000
-          cooldown: 95
-          units: [
-            {type: "conquer", effects: ["fast", "shielded", "boss"], effectSeconds: 999, max: 2}
-            {type: "dp-regent-unit", count: 3, effects: ["fast", "shielded", "boss"], effectSeconds: 999, max: 6}
-            {type: "dp-vulcan-unit", count: 2, effects: ["shielded"], effectSeconds: 999, max: 4}
-            {type: "vela", effects: ["overclock", "shielded"], effectSeconds: 999}
           ]
         }
       ]
