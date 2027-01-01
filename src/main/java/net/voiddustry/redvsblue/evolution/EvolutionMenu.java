@@ -161,7 +161,13 @@ public final class EvolutionMenu {
         }
 
         Evolution evolution = Evolutions.evolutions.get(target);
+        int minStage = Evolutions.effectiveMinStage(target);
         int cost = (int) (evolution.cost * Laboratory.getMultiplier(evolution, player));
+        if (RedVsBluePlugin.stage < minStage || cost > WARNING_PRICE) {
+            selections.remove(player.uuid());
+            refresh(player);
+            return;
+        }
         if (cost > data.getScore()) {
             // price went up / balance went down since the menu was built
             selections.remove(player.uuid());
@@ -222,7 +228,7 @@ public final class EvolutionMenu {
             if (evolution == null) return null;
             float multiplier = Laboratory.getMultiplier(evolution, player);
             int cost = (int) (evolution.cost * multiplier);
-            boolean hidden = cost > WARNING_PRICE;
+            boolean hidden = RedVsBluePlugin.stage < Evolutions.effectiveMinStage(name) || cost > WARNING_PRICE;
             return new Price(cost, priceColor(multiplier, cost, evolution.cost), hidden);
         };
         return v;
@@ -272,7 +278,7 @@ public final class EvolutionMenu {
 
         boolean canAfford(String unit) {
             Price p = priceOf(unit);
-            return p != null && p.cost() <= balance;
+            return p != null && !p.hidden() && p.cost() <= WARNING_PRICE && p.cost() <= balance;
         }
     }
 

@@ -49,6 +49,7 @@ import net.voiddustry.redvsblue.game.stations.StationsMenu;
 import net.voiddustry.redvsblue.game.stations.Laboratory;
 import net.voiddustry.redvsblue.game.building.UpdateConstructBlocks;
 import net.voiddustry.redvsblue.game.building.TankBuildMenu;
+import net.voiddustry.redvsblue.game.building.TileLog;
 import net.voiddustry.redvsblue.game.starting_menu.StartingMenu;
 import net.voiddustry.redvsblue.game.stations.*;
 import net.voiddustry.redvsblue.game.units.SpecialUnits;
@@ -617,6 +618,20 @@ public class RedVsBluePlugin extends Plugin {
 
         handler.<Player>register("balancer", "Open the balancer status window", (args, player) -> BalancerMenu.open(player));
 
+        handler.<Player>register("rvsbtl", "<x> <y>", "RedVsBlue plugin construction log for tile", (args, player) -> {
+            if (args.length != 2 || !Strings.canParseInt(args[0]) || !Strings.canParseInt(args[1])) {
+                player.sendMessage("[scarlet]Usage: /rvsbtl <x> <y>");
+                return;
+            }
+            int x = Strings.parseInt(args[0]);
+            int y = Strings.parseInt(args[1]);
+            if (Vars.world.tile(x, y) == null) {
+                player.sendMessage("[scarlet]Invalid tile coordinates: (" + x + "," + y + ")");
+                return;
+            }
+            player.sendMessage(TileLog.format(x, y, Bundle.findLocale(player.locale())));
+        });
+
         handler.<Player>register("maparea", "[scarlet]Admin only", (args, player) -> {
             if (player.admin) {
                 player.sendMessage(MapAreaGuard.describe(player));
@@ -709,6 +724,11 @@ public class RedVsBluePlugin extends Plugin {
 				player.con.send(new SMCP(Bundle.get("f.vote.syntax", player.locale)), true);
 				return;
 			}
+			if (player.uuid().equals(smiteTarget)
+					|| (!smiteAllowDupes && smiteTargetIp != null && player.con != null && smiteTargetIp.equals(player.con.address))) {
+				player.con.send(new SMCP(Bundle.get("f.vote.self", player.locale)), true);
+				return;
+			}
 			if (!smiteAllowDupes && (smiteUuids.contains(player.uuid()) || smiteIps.contains(player.con.address))) {
 				player.con.send(new SMCP(Bundle.get("f.vote.already", player.locale)), true);
 				return;
@@ -723,22 +743,25 @@ public class RedVsBluePlugin extends Plugin {
 				Utils.sendBundled("f.vote.no", player.name, smiteTargetName);
 			}
 			if (votes >= SMITE_VOTES_NEEDED) {
-				Player target = Groups.player.find(p -> p.uuid().equals(smiteTarget));
+				String targetUuid = smiteTarget;
+				Player target = Groups.player.find(p -> p.uuid().equals(targetUuid));
+				Unit targetUnit = OrbitalStrike.resolveUnit(targetUuid, target);
 				endSmiteVote();
-				if (target == null || target.team() != Team.blue) {
+				if (targetUnit == null) {
 					sendBundled("f.vote.escaped");
 					return;
 				}
 				sendBundled("f.vote.passed");
-				smiteUsed = true;
-				OrbitalStrike.start(target);
+				smiteGlobalCooldownUntil = System.currentTimeMillis() + SMITE_GLOBAL_COOLDOWN_MS;
+				OrbitalStrike.start(targetUuid, target, targetUnit);
 			}
 		});
 		Events.on(EventType.WorldLoadEvent.class, e -> {
 			OrbitalStrike.cancel();
 			// new game: smite is available again, a vote from the previous map is dropped
-			smiteUsed = false;
+			smiteGlobalCooldownUntil = 0L;
 			smiteTarget = null;
+			smiteTargetIp = null;
 			smiteUuids.clear();
 			smiteIps.clear();
 		});
@@ -756,10 +779,13 @@ public class RedVsBluePlugin extends Plugin {
 
 	private static final long SMITE_VOTE_MS = 90_000L;
 	private static final long SMITE_COOLDOWN_MS = 5 * 60_000L;
+	private static final long SMITE_GLOBAL_COOLDOWN_MS = 10 * 60_000L;
 	private static final int SMITE_VOTES_NEEDED = 5;
 
 	/** uuid of the player being voted on, null = no vote running */
 	private static String smiteTarget = null;
+	/** ip of the player being voted on, kept to prevent alt self-voting */
+	private static String smiteTargetIp = null;
 	/** name of the player being voted on, kept for vote messages even if they leave */
 	private static String smiteTargetName = "";
 	private static long smiteTime = 0;
@@ -767,9 +793,9 @@ public class RedVsBluePlugin extends Plugin {
 	private static String smiteStarterUuid = null, smiteStarterIp = null;
 	/** per player: "u:" + uuid / "i:" + ip -> time until which they cannot start a new vote (set when their vote ends) */
 	private static final ObjectMap<String, Long> smiteCooldowns = new ObjectMap<>();
+	/** global cooldown timestamp after a smite vote passes; reset on world load */
+	private static long smiteGlobalCooldownUntil = 0L;
 	private static int votes = 0;
-	/** a smite vote already passed this game; reset on world load */
-	private static boolean smiteUsed = false;
 	/** testing only: when true the same uuid/ip can vote any number of times (server command smite-dupes) */
 	private static boolean smiteAllowDupes = false;
 	/** everyone who voted in the current vote: each uuid and each ip only once */
@@ -780,10 +806,6 @@ public class RedVsBluePlugin extends Plugin {
 	private static final int smiteMenu = Menus.registerMenu(RedVsBluePlugin::chooseSmiteTarget);
 
 	private static void openSmiteMenu(Player player) {
-		if (smiteUsed) {
-			player.con.send(new SMCP(Bundle.get("f.vote.used", player.locale)), true);
-			return;
-		}
 		if (smiteTarget != null) {
 			player.con.send(new SMCP(Bundle.get("f.vote.underway", player.locale)), true);
 			return;
@@ -794,7 +816,11 @@ public class RedVsBluePlugin extends Plugin {
 			player.con.send(new SMCP(Bundle.format("f.vote.cooldown", Bundle.findLocale(player.locale()), s / 60, String.format("%02d", s % 60))), true);
 			return;
 		}
-		Seq<Player> blue = Groups.player.copy(new Seq<>()).select(p -> p.team() == Team.blue);
+		Seq<Player> blue = Groups.player.copy(new Seq<>()).select(p -> p.team() == Team.blue && !p.uuid().equals(player.uuid()));
+		if (blue.isEmpty()) {
+			player.con.send(new SMCP(Bundle.get("f.vote.noTargets", player.locale)), true);
+			return;
+		}
 		String[][] options = new String[blue.size][];
 		String[] uuids = new String[blue.size];
 		for (int i = 0; i < blue.size; i++) {
@@ -813,13 +839,18 @@ public class RedVsBluePlugin extends Plugin {
 			player.con.send(new SMCP(Bundle.get("f.vote.underway", player.locale)), true);
 			return;
 		}
-		if (smiteUsed || smiteCooldownLeft(player) > 0) return;
+		if (smiteCooldownLeft(player) > 0) return;
 		Player target = Groups.player.find(p -> p.uuid().equals(uuids[option]));
 		if (target == null || target.team() != Team.blue) {
 			player.con.send(new SMCP(Bundle.get("f.vote.gone", player.locale)), true);
 			return;
 		}
+		if (target.uuid().equals(player.uuid())) {
+			player.con.send(new SMCP(Bundle.get("f.vote.self", player.locale)), true);
+			return;
+		}
 		smiteTarget = target.uuid();
+		smiteTargetIp = target.con != null ? target.con.address : null;
 		smiteTargetName = target.name;
 		smiteStarterUuid = player.uuid();
 		smiteStarterIp = player.con.address;
@@ -834,6 +865,7 @@ public class RedVsBluePlugin extends Plugin {
 
 	private static void endSmiteVote() {
 		smiteTarget = null;
+		smiteTargetIp = null;
 		smiteUuids.clear();
 		smiteIps.clear();
 		long until = System.currentTimeMillis() + SMITE_COOLDOWN_MS;
@@ -842,11 +874,15 @@ public class RedVsBluePlugin extends Plugin {
 		smiteStarterUuid = smiteStarterIp = null;
 	}
 
-	/** ms until this player may start another smite vote (matched by uuid or ip), 0 = allowed now */
+	/** ms until this player may start another smite vote (global cooldown or matched by uuid/ip), 0 = allowed now */
 	private static long smiteCooldownLeft(Player player) {
 		long now = System.currentTimeMillis();
 		for (var it = smiteCooldowns.entries().iterator(); it.hasNext(); ) if (it.next().value <= now) it.remove();
-		long until = Math.max(smiteCooldowns.get("u:" + player.uuid(), 0L), smiteCooldowns.get("i:" + player.con.address, 0L));
+		long playerUntil = Math.max(
+			smiteCooldowns.get("u:" + player.uuid(), 0L),
+			player.con != null ? smiteCooldowns.get("i:" + player.con.address, 0L) : 0L
+		);
+		long until = Math.max(smiteGlobalCooldownUntil, playerUntil);
 		return Math.max(until - now, 0L);
 	}
 

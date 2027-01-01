@@ -19,10 +19,12 @@ import static net.voiddustry.redvsblue.util.UnitsConfig.multp;
  * <pre>
  * {
  *   "dagger": { "tier": 1, "stage": 1, "cost": 2, "evolves": ["atrax", "mace"] }
- *   "atrax":  { "tier": 2, "stage": 2, "cost": 18, "evolves": ["cleroi"] }
+ *   "atrax":  { "tier": 2, "stage": 2, "minStage": 2, "cost": 18, "evolves": ["cleroi"] }
  * }
  * </pre>
  * Units are listed in menu order. {@code cost} is multiplied by the global price multiplier.
+ * Optional {@code minStage} (default 1) sets the minimum game stage required to evolve to that unit
+ * and propagates along following non-tier-1 branches.
  * If the file is missing or broken the previously loaded tree stays active.
  */
 public final class Evolutions {
@@ -31,6 +33,8 @@ public final class Evolutions {
 
     /** unit name -> evolution, in file order. Replaced as a whole on reload, never modified. */
     public static volatile Map<String, Evolution> evolutions = Collections.emptyMap();
+    /** unit name -> effective minimum stage (including inherited minStage from parent branches). */
+    public static volatile Map<String, Integer> effectiveMinStages = Collections.emptyMap();
 
     private Evolutions() {
     }
@@ -38,6 +42,15 @@ public final class Evolutions {
     /** All units of the tree in file order. */
     public static List<Evolution> all() {
         return new ArrayList<>(evolutions.values());
+    }
+
+    /** Effective minimum stage required to evolve to {@code unitName} (including ancestor {@code minStage} locks). */
+    public static int effectiveMinStage(String unitName) {
+        if (unitName == null) return 1;
+        Integer value = effectiveMinStages.get(unitName);
+        if (value != null) return value;
+        Evolution evolution = evolutions.get(unitName);
+        return evolution != null ? evolution.minStage : 1;
     }
 
     public static void load() {
@@ -60,9 +73,10 @@ public final class Evolutions {
                 }
                 int tier = value.getInt("tier", -1);
                 int stage = value.getInt("stage", -1);
+                int minStage = value.getInt("minStage", 1);
                 int cost = value.getInt("cost", -1);
-                if (tier < 1 || stage < 1 || cost < 0) {
-                    Log.warn("[Evolutions] '@' needs tier >= 1, stage >= 1 and cost >= 0, skipped.", name);
+                if (tier < 1 || stage < 1 || minStage < 1 || cost < 0) {
+                    Log.warn("[Evolutions] '@' needs tier >= 1, stage >= 1, minStage >= 1 and cost >= 0, skipped.", name);
                     continue;
                 }
                 List<String> evolves = new ArrayList<>();
@@ -70,7 +84,7 @@ public final class Evolutions {
                 if (list != null && list.isArray()) {
                     for (Jval target : list.asArray()) evolves.add(target.asString());
                 }
-                loaded.put(name, new Evolution(name, tier, cost * multp, evolves.toArray(new String[0]), stage));
+                loaded.put(name, new Evolution(name, tier, cost * multp, evolves.toArray(new String[0]), stage, minStage));
             }
         } catch (Exception exception) {
             Log.err("Unable to load the evolution tree from @, keeping the previous one.", file.path());
@@ -91,8 +105,44 @@ public final class Evolutions {
         }
 
         evolutions = Collections.unmodifiableMap(loaded);
+        effectiveMinStages = Collections.unmodifiableMap(computeEffectiveMinStages(loaded));
         EvolutionTree.reset();
         EvolutionMenu.resetLayout();
         Log.info("Loaded @ evolution tree units from @.", loaded.size(), file.path());
+    }
+
+    /**
+     * Computes the minimum stage at which each unit becomes reachable from a tier-1 unit along
+     * non-tier-1 evolution edges (ignoring reset edges back into tier 1).
+     */
+    static Map<String, Integer> computeEffectiveMinStages(Map<String, Evolution> tree) {
+        Map<String, Integer> best = new LinkedHashMap<>();
+        for (Evolution e : tree.values()) {
+            if (e.tier == 1) best.put(e.unitName, e.minStage);
+        }
+
+        boolean changed = true;
+        while (changed) {
+            changed = false;
+            for (Evolution parent : tree.values()) {
+                Integer parentStage = best.get(parent.unitName);
+                if (parentStage == null) continue;
+                for (String childName : parent.evolutions) {
+                    Evolution child = tree.get(childName);
+                    if (child == null || child.tier == 1) continue;
+                    int candidate = Math.max(parentStage, child.minStage);
+                    Integer prev = best.get(childName);
+                    if (prev == null || candidate < prev) {
+                        best.put(childName, candidate);
+                        changed = true;
+                    }
+                }
+            }
+        }
+
+        for (Evolution e : tree.values()) {
+            best.putIfAbsent(e.unitName, e.minStage);
+        }
+        return best;
     }
 }

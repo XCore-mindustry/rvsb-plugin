@@ -11,6 +11,7 @@ import mindustry.game.Team;
 import mindustry.gen.*;
 import mindustry.world.Tile;
 import net.voiddustry.redvsblue.Bundle;
+import net.voiddustry.redvsblue.game.building.TileLog;
 import net.voiddustry.redvsblue.game.stations.stationData.StationData;
 import net.voiddustry.redvsblue.util.Utils;
 
@@ -114,6 +115,7 @@ public class Recycler {
                         StationData recyclerData = new StationData(player, tile, label, AuraCircle.fixed(tile.x * 8, tile.y * 8, 32, StationFx.recycle));
                         recyclersmap.put(player.uuid(), recyclerData);
                         Call.constructFinish(tile, Blocks.slagIncinerator, null, (byte) 0, Team.blue, null);
+                        TileLog.record(player, Blocks.slagIncinerator, tile);
                         StationFx.at(Fx.teleportActivate, tile.x*8, tile.y*8, 0, StationFx.recycle, null, 48);
                         players.get(player.uuid()).subtractScore(6);
                     }

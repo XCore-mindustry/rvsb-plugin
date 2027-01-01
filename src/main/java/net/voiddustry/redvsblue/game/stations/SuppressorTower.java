@@ -19,6 +19,7 @@ import arc.math.Mathf;
 import mindustry.gen.Player;
 import mindustry.world.Tile;
 import net.voiddustry.redvsblue.Bundle;
+import net.voiddustry.redvsblue.game.building.TileLog;
 import net.voiddustry.redvsblue.game.stations.stationData.StationData;
 
 import java.util.Map;
@@ -130,6 +131,7 @@ public class SuppressorTower {
                     final Tile placeTile = tile;
                     if ((!player.dead() && player.team() == Team.blue && StationUtils.isFreeTile(tile))) {
                         Call.constructFinish(tile, Blocks.phaseWall, null, (byte) 0, Team.blue, null);
+                        TileLog.record(player, Blocks.phaseWall, tile);
                         players.get(player.uuid()).subtractScore(20);
                         StationUtils.drawStationName(tile, player.name + "[gold]'s\n[accent]Tesla Tower" + " - deploying", 10.5F);
                         suppressorPlaced.put(player.uuid(), placeTile);

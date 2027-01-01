@@ -13,6 +13,7 @@ import mindustry.gen.Player;
 import mindustry.ui.Menus;
 import mindustry.world.Tile;
 import net.voiddustry.redvsblue.Bundle;
+import net.voiddustry.redvsblue.game.building.TileLog;
 import net.voiddustry.redvsblue.game.stations.stationData.StationData;
 import net.voiddustry.redvsblue.util.MenuGuard;
 
@@ -110,6 +111,7 @@ public class ArmorWorkbench {
                         StationData workbenchData = new StationData(player, tile, label);
                         workbenches.put(player.uuid(), workbenchData);
                         Call.constructFinish(tile, Vars.content.block("dp-workbench-station"), null, (byte) 0, Team.blue, null);
+                        TileLog.record(player, Vars.content.block("dp-workbench-station"), tile);
                         StationFx.at(Fx.teleportActivate, tile.x * 8, tile.y * 8, 0, StationFx.armor, null, 48);
                         players.get(player.uuid()).subtractScore(8);
                     }

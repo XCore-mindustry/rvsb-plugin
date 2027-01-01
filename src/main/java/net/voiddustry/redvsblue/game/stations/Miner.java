@@ -13,6 +13,7 @@ import mindustry.gen.Player;
 import mindustry.world.Tile;
 import net.voiddustry.redvsblue.Bundle;
 import net.voiddustry.redvsblue.PlayerData;
+import net.voiddustry.redvsblue.game.building.TileLog;
 import net.voiddustry.redvsblue.game.stations.stationData.MinerData;
 import net.voiddustry.redvsblue.util.Utils;
 
@@ -100,6 +101,7 @@ public class Miner {
                         MinerData minerData = new MinerData(player, tile, label);
                         minersMap.put(player.uuid(), minerData);
                         Call.constructFinish(tile, Blocks.pulverizer, null, (byte) 0, Team.blue, null);
+                        TileLog.record(player, Blocks.pulverizer, tile);
                         Call.effect(Fx.explosion, tile.x*8, tile.y*8, 5, Color.red);
                         players.get(player.uuid()).subtractScore(20);
                     }

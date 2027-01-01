@@ -54,7 +54,13 @@ public class UpdateConstructBlocks implements Runnable {
     Vars.netServer.admins.addActionFilter(a -> a.player == null || (a.type == ActionType.placeBlock ? !open || legal(a.player, a.block, a.tile) : a.type != ActionType.breakBlock || canDeconstruct(a.player, a.tile)));
     // drop station data the moment the block is gone, so the owner can rebuild right away
     Events.on(BlockBuildEndEvent.class, e -> {
-      if (!e.breaking || e.tile == null) return;
+      if (e.tile == null) return;
+      if (!e.breaking) {
+        if (e.unit != null && e.unit.getPlayer() != null && e.tile.block() != Blocks.air) {
+          TileLog.record(e.unit.getPlayer(), e.tile.block(), e.tile);
+        }
+        return;
+      }
       Tile tile = e.tile;
       Miner.removeAt(tile);
       RepairPoint.removeAt(tile);
@@ -67,6 +73,7 @@ public class UpdateConstructBlocks implements Runnable {
     });
     Events.on(WorldLoadEvent.class, e -> {
       breakSessions.clear();
+      TileLog.clear();
       StationBreaking.load();
     });
   }
@@ -279,6 +286,7 @@ public class UpdateConstructBlocks implements Runnable {
                       if (isConquerTurret(bp.block)) {
                         RedVsBluePlugin.players.get(player.uuid()).subtractScore(cost);
                         Call.constructFinish(tile, bp.block, null, (byte) bp.rotation, player.team(), bp.config);
+                        TileLog.record(player, bp.block, tile);
                         if (tile.build != null) {
                           tile.build.placed();
                           ConquerTurrets.register(player.uuid(), tile.build.tile);
@@ -301,6 +309,7 @@ public class UpdateConstructBlocks implements Runnable {
                     } else {
                     RedVsBluePlugin.players.get(player.uuid()).subtractScore(cost);
                     Call.constructFinish(tile,bp.block,null,(byte)bp.rotation,player.team(),bp.config);
+                    TileLog.record(player, bp.block, tile);
                     tile.build.placed();
                     }
                   } else {

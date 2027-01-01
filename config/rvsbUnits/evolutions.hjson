@@ -20,12 +20,12 @@
 
   "fortress": { "tier": 4, "stage": 2, "cost": 48, "evolves": ["locus"] }
   "dp-glaucus-unit": { "tier": 4, "stage": 5, "cost": 165, "evolves": ["dp-vela-blue-unit"] }
-  "dp-vela-blue-unit": { "tier": 4, "stage": 6, "cost": 170, "evolves": ["corvus"] }
+  "dp-vela-blue-unit": { "tier": 4, "stage": 6, "minStage": 6, "cost": 170, "evolves": ["corvus"] }
   "spiroct": { "tier": 4, "stage": 4, "cost": 95, "evolves": ["dp-aractid-unit", "tecta"] }
   "minke": { "tier": 4, "stage": 3, "cost": 90, "evolves": ["avert"] }
   "oxynoe": { "tier": 4, "stage": 3, "cost": 35, "evolves": ["mega"] }
   "dp-serverminate-unit": { "tier": 4, "stage": 3, "cost": 75, "evolves": ["dp-spearhead-unit"] }
-  "dp-spearhead-unit": { "tier": 5, "stage": 6, "cost": 180, "evolves": ["dp-eliminate-unit"] }
+  "dp-spearhead-unit": { "tier": 5, "stage": 6, "minStage": 6, "cost": 180, "evolves": ["dp-eliminate-unit"] }
 
   "locus": { "tier": 5, "stage": 4, "cost": 55, "evolves": ["precept"] }
   "corvus": { "tier": 5, "stage": 7, "cost": 300, "evolves": ["aegires", "dp-orion-unit"] }
@@ -37,27 +37,27 @@
   "aegires": { "tier": 6, "stage": 8, "cost": 450, "evolves": ["navanax"] }
   "avert": { "tier": 6, "stage": 4, "cost": 27, "evolves": ["bryde", "obviate"] }
   "cyerce": { "tier": 6, "stage": 5, "cost": 150, "evolves": ["quad", "dp-giga-unit"] }
-  "tecta": { "tier": 6, "stage": 7, "cost": 520, "evolves": ["collaris"] }
+  "tecta": { "tier": 6, "stage": 7, "minStage": 6, "cost": 520, "evolves": ["collaris"] }
   "dp-aractid-unit": { "tier": 6, "stage": 5, "cost": 185, "evolves": ["toxopid"] }
   "dp-annihilate-unit": { "tier": 7, "stage": 7, "cost": 380, "evolves": ["dp-initiative-unit"] }
   "dp-initiative-unit": { "tier": 8, "stage": 8, "cost": 450, "evolves": ["dp-obliterate-unit"] }
 
-  "scepter": { "tier": 7, "stage": 6, "cost": 105, "evolves": ["reign"] }
+  "scepter": { "tier": 7, "stage": 6, "minStage": 6, "cost": 105, "evolves": ["reign"] }
   "navanax": { "tier": 7, "stage": 9, "cost": 650, "evolves": ["dp-elysia-unit"] }
-  "toxopid": { "tier": 7, "stage": 7, "cost": 615, "evolves": ["dp-venomreach-unit", "dp-aranethys-unit"] }
+  "toxopid": { "tier": 7, "stage": 7, "minStage": 6, "cost": 615, "evolves": ["dp-venomreach-unit", "dp-aranethys-unit"] }
   "bryde": { "tier": 7, "stage": 5, "cost": 180, "evolves": ["antumbra"] }
   "obviate": { "tier": 7, "stage": 5, "cost": 90, "evolves": ["quell"] }
-  "quad": { "tier": 7, "stage": 7, "cost": 450, "evolves": ["oct"] }
-  "dp-giga-unit": { "tier": 7, "stage": 7, "cost": 360, "evolves": ["dp-omni-unit"] }
+  "quad": { "tier": 7, "stage": 7, "minStage": 6, "cost": 450, "evolves": ["oct"] }
+  "dp-giga-unit": { "tier": 7, "stage": 7, "minStage": 6, "cost": 360, "evolves": ["dp-omni-unit"] }
 
-  "vanquish": { "tier": 7, "stage": 6, "cost": 250, "evolves": ["conquer"] }
-  "dp-stryker-unit": { "tier": 8, "stage": 6, "cost": 320, "evolves": ["dp-devastator-unit"] }
-  "dp-incinerate-unit": { "tier": 8, "stage": 6, "cost": 300, "evolves": ["dp-vulcan-unit"] }
+  "vanquish": { "tier": 7, "stage": 6, "minStage": 6, "cost": 250, "evolves": ["conquer"] }
+  "dp-stryker-unit": { "tier": 8, "stage": 6, "minStage": 6, "cost": 320, "evolves": ["dp-devastator-unit"] }
+  "dp-incinerate-unit": { "tier": 8, "stage": 6, "minStage": 6, "cost": 300, "evolves": ["dp-vulcan-unit"] }
   "collaris": { "tier": 8, "stage": 7, "cost": 1670, "evolves": ["dp-tetraphyllus-unit"] }
-  "antumbra": { "tier": 8, "stage": 6, "cost": 180, "evolves": ["eclipse", "sei"] }
+  "antumbra": { "tier": 8, "stage": 6, "minStage": 6, "cost": 180, "evolves": ["eclipse", "sei"] }
   "oct": { "tier": 8, "stage": 8, "cost": 1500, "evolves": ["dp-omega-unit"] }
   "dp-omni-unit": { "tier": 8, "stage": 7, "cost": 1280, "evolves": ["dp-omega-unit"] }
-  "quell": { "tier": 8, "stage": 6, "cost": 280, "evolves": ["disrupt"] }
+  "quell": { "tier": 8, "stage": 6, "minStage": 6, "cost": 280, "evolves": ["disrupt"] }
 
   "reign": { "tier": 8, "stage": 7, "cost": 650, "evolves": ["dp-empire-unit", "dp-sovereign-unit"] }
   "dp-devastator-unit": { "tier": 9, "stage": 8, "cost": 700, "evolves": ["dp-empire-unit", "dp-sovereign-unit"] }

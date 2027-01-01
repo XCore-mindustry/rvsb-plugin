@@ -14,6 +14,7 @@ import mindustry.gen.Player;
 
 import mindustry.world.Tile;
 import net.voiddustry.redvsblue.Bundle;
+import net.voiddustry.redvsblue.game.building.TileLog;
 import net.voiddustry.redvsblue.game.stations.stationData.StationData;
 
 import java.util.Map;
@@ -110,6 +111,7 @@ public class RepairPoint {
                         StationData repairPointsData = new StationData(player, tile, label, AuraCircle.fixed(tile.x * 8, tile.y * 8, 32, StationFx.repair));
                         repairPointsMap.put(player.uuid(), repairPointsData);
                         Call.constructFinish(tile, Blocks.mender, null, (byte) 0, Team.blue, null);
+                        TileLog.record(player, Blocks.mender, tile);
                         StationFx.at(Fx.teleportActivate, tile.x*8, tile.y*8, 0, StationFx.repair, null, 48);
                         players.get(player.uuid()).subtractScore(10);
                     }

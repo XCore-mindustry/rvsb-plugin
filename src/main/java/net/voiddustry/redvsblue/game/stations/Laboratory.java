@@ -24,6 +24,7 @@ import net.voiddustry.redvsblue.RedVsBluePlugin;
 import net.voiddustry.redvsblue.evolution.Evolution;
 import net.voiddustry.redvsblue.evolution.EvolutionMenu;
 import net.voiddustry.redvsblue.evolution.Evolutions;
+import net.voiddustry.redvsblue.game.building.TileLog;
 import net.voiddustry.redvsblue.game.stations.stationData.StationData;
 import net.voiddustry.redvsblue.game.stats.MapStats;
 import net.voiddustry.redvsblue.util.Utils;
@@ -87,8 +88,13 @@ public class Laboratory {
             return false;
         }
 
+        int minStage = Evolutions.effectiveMinStage(targetUnitName);
         float multiplier = getMultiplier(evolutionOption, player);
         int evolutionCost = (int) (evolutionOption.cost * multiplier);
+
+        if (RedVsBluePlugin.stage < minStage || evolutionCost > EvolutionMenu.WARNING_PRICE) {
+            return false;
+        }
 
         if (playerData.getScore() < evolutionCost) {
             player.sendMessage(
@@ -398,6 +404,7 @@ public class Laboratory {
                 Team.blue,
                 null
         );
+        TileLog.record(player, Vars.content.block("dp-laboratory-station"), tile);
 
         StationFx.at(Fx.teleportActivate, tile.x * 8, tile.y * 8, 0, StationFx.lab, null, 48);
 
